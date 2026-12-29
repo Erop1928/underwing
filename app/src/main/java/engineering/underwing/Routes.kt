@@ -28,9 +28,27 @@ data class Download(val done: Int, val total: Int, val stage: String, val error:
 /** An object worth looking at along the route, and which window it is on. */
 class Highlight(val place: Place, val atKm: Double, val offKm: Double, val left: Boolean, val weight: Double)
 
+/** Drops the pronunciation bracket after the title and ends the text at a whole sentence. */
+fun tidy(extract: String, limit: Int = 600): String {
+    var t = extract.trim()
+    val open = t.indexOf('(')
+    if (open in 1..120) {
+        var depth = 0
+        for (i in open until t.length) {
+            if (t[i] == '(') depth++ else if (t[i] == ')') depth--
+            if (depth == 0) { t = t.substring(0, open).trimEnd() + t.substring(i + 1); break }
+        }
+    }
+    t = t.replace("́", "").replace(Regex("\\s*\\n\\s*"), "\n").removeSuffix("...").removeSuffix("…").trim()
+    // A sentence ends with a full stop after a real word, before a capital letter: "монг." or "т. д." do not count.
+    val ends = Regex("""(?<=[\p{L}\d»)]{4})[.!?](?=\s+[\p{Lu}«\d]|\s*$)""").findAll(t).map { it.range.first + 1 }.toList()
+    val cut = ends.lastOrNull { it <= limit } ?: ends.firstOrNull() ?: return if (t.length > limit) t.take(limit).substringBeforeLast(' ') + "…" else t
+    return t.substring(0, cut)
+}
+
 class Routes(context: Context, private val world: World, private val airports: Airports, private val dem: Dem, private val demDir: File) {
     private val file = File(context.filesDir, "routes.json")
-    private val wikiDir = File(context.filesDir, "wiki").apply { mkdirs() }
+    private val wikiDir = File(context.filesDir, "wiki2").apply { mkdirs() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val jobs = mutableMapOf<String, Job>()
 
@@ -151,7 +169,7 @@ class Routes(context: Context, private val world: World, private val airports: A
     }
 
     private suspend fun wiki(lang: String, titles: List<String>): Map<String, String> {
-        val u = "https://$lang.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exsentences=4&exlimit=20" +
+        val u = "https://$lang.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exchars=900&exlimit=20" +
             "&redirects=1&format=json&formatversion=2&titles=" + URLEncoder.encode(titles.joinToString("|"), "UTF-8")
         val q = JSONObject(String(get(u), Charsets.UTF_8)).optJSONObject("query") ?: return emptyMap()
         val alias = HashMap<String, String>()
@@ -160,7 +178,7 @@ class Routes(context: Context, private val world: World, private val airports: A
         }
         val pages = HashMap<String, String>()
         q.optJSONArray("pages")?.let { a ->
-            for (i in 0 until a.length()) a.getJSONObject(i).let { p -> p.optString("extract").trim().takeIf { it.isNotEmpty() }?.let { pages[p.getString("title")] = it } }
+            for (i in 0 until a.length()) a.getJSONObject(i).let { p -> tidy(p.optString("extract")).takeIf { it.isNotEmpty() }?.let { pages[p.getString("title")] = it } }
         }
         return buildMap {
             for (t in titles) { var x = t; repeat(2) { x = alias[x] ?: x }; pages[x]?.let { put(t, it) } }

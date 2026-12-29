@@ -44,4 +44,11 @@ class GeoTest {
         val set = (0 until 600).first { sunAltitude(LatLon(55.75, 37.62), noon + it * 60000L) < -.83 }
         assertEquals(255.0, set.toDouble(), 8.0)
     }
+
+    @Test fun descriptionsAreWholeSentences() {
+        assertEquals(
+            "Чжанцзякоу — городской округ в провинции Хэбэй. Население около 4 млн человек.",
+            tidy("Чжанцзяко́у (кит. трад. 張家口, монг. (Калган)) — городской округ в провинции Хэбэй. Население около 4 млн человек. Город стоит на..."),
+        )
+    }
 }
