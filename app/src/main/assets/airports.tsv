@@ -158,7 +158,7 @@ BUR	KBUR	Hollywood Burbank/Bob Hope Airport	Лос-Анджелес (Берба�
 BUS	UGSB	Alexander Kartveli Batumi International Airport	Батуми	Batumi	GE	41.60939	41.60032	32	Asia/Tbilisi	3
 BVA	LFOB	Beauvais-Tillé airport	Бове	Beauvais	FR	49.45440	2.11278	109	Europe/Paris	3
 BVC	GVBA	Aristides Pereira International Airport	Rabil	Rabil	CV	16.13650	-22.88890	21	Atlantic/Cape_Verde	3
-BWA	VNBW	Gautam Buddha International Airport	Siddharthanagar	Siddharthanagar (Bhairahawa)	NP	27.50464	83.41038	109	Asia/Kathmandu	3
+BWA	VNBW	Gautam Buddha International Airport	Сиддхартханагар	Siddharthanagar (Bhairahawa)	NP	27.50464	83.41038	109	Asia/Kathmandu	3
 BWI	KBWI	Baltimore/Washington International Thurgood Marshall Airport	Балтимор	Baltimore	US	39.17540	-76.66830	44	America/New_York	3
 BWN	WBSB	Brunei International Airport	Бандар-Сери-Бегаван	Bandar Seri Begawan	BN	4.94420	114.92800	22	Asia/Brunei	3
 BXY	UAOL	Baikonur Krayniy International Airport	Байконур	Baikonur	KZ	45.62199	63.21077	96	Asia/Qostanay	3
@@ -585,7 +585,7 @@ LHW	ZLLL	Lanzhou Zhongchuan International Airport	Ланьчжоу	Lanzhou (Yong
 LIH	PHLI	Lihue Airport	Lihue, Kauai	Lihue, Kauai	US	21.97439	-159.33715	46	Pacific/Honolulu	3
 LIL	LFQQ	Lille Airport	Lesquin	Lesquin	FR	50.56656	3.10243	47	Europe/Paris	3
 LIM	SPJC	Jorge Chávez International Airport	Лима	Lima	PE	-12.02190	-77.11431	34	America/Lima	3
-LIN	LIML	Milano Linate Airport	Segrate	Segrate (MI)	IT	45.44510	9.27674	107	Europe/Rome	3
+LIN	LIML	Milano Linate Airport	Сеграте	Segrate (MI)	IT	45.44510	9.27674	107	Europe/Rome	3
 LIR	MRLB	Daniel Oduber Quirós International Airport	Либерия	Liberia	CR	10.59330	-85.54440	82	America/Costa_Rica	3
 LIS	LPPT	Lisbon Humberto Delgado Airport	Лиссабон	Lisbon	PT	38.78130	-9.13592	113	Europe/Lisbon	3
 LJG	ZPLJ	Lijiang Sanyi International Airport	Лицзян	Lijiang	CN	26.67748	100.24494	2243	Asia/Shanghai	3
@@ -655,7 +655,7 @@ MKE	KMKE	General Mitchell International Airport	Милуоки	Milwaukee	US	42.9
 MLA	LMML	Malta International Airport	Valletta	Valletta	MT	35.84593	14.49155	91	Europe/Malta	3
 MLE	VRMM	Velana International Airport	Malé	Malé	MV	4.19183	73.52910	1	Indian/Maldives	3
 MLM	MMMM	General Francisco J. Mujica International Airport	Морелия	Morelia	MX	19.84990	-101.02500	1838	America/Mexico_City	3
-MMK	ULMM	Emperor Nicholas II Murmansk Airport	Murmansk	Murmansk	RU	68.78170	32.75080	81	Europe/Moscow	3
+MMK	ULMM	Emperor Nicholas II Murmansk Airport	Мурманск	Murmansk	RU	68.78170	32.75080	81	Europe/Moscow	3
 MMX	ESMS	Malmö Sturup Airport	Malmö	Malmö	SE	55.53556	13.37633	71	Europe/Stockholm	3
 MNI	TRPG	John A. Osborne Airport	Gerald's Park	Gerald's Park	MS	16.79183	-62.19320	167	America/Antigua	3
 MNL	RPLL	Ninoy Aquino International Airport	Манила	Manila (Pasay)	PH	14.50860	121.02000	22	Asia/Manila	3
@@ -951,7 +951,7 @@ STR	EDDS	Stuttgart Airport	Штутгарт	Stuttgart	DE	48.68990	9.22196	388	Eu
 STT	TIST	Cyril E. King Airport	Шарлота Амалия	Charlotte Amalie	VI	18.33724	-64.97335	7	America/St_Thomas	3
 STV	VASU	Surat International Airport	Сурат	Surat	IN	21.11553	72.74325	4	Asia/Kolkata	3
 SUB	WARR	Juanda International Airport	Сурабая	Surabaya	ID	-7.37983	112.78700	2	Asia/Jakarta	3
-SUF	LICA	Lamezia Terme Sant'Eufemia International Airport	Lamezia Terme	Lamezia Terme (CZ)	IT	38.90621	16.24601	11	Europe/Rome	3
+SUF	LICA	Lamezia Terme Sant'Eufemia International Airport	Ламеция Терме	Lamezia Terme (CZ)	IT	38.90621	16.24601	11	Europe/Rome	3
 SUI	UGSS	Vladislav Ardzinba Sukhum International Airport	Sukhumi	Sukhumi	GE	42.85820	41.12810	16	Europe/Moscow	3
 SUV	NFNA	Nausori International Airport	Nausori	Nausori	FJ	-18.04423	178.56149	5	Pacific/Fiji	3
 SVD	TVSA	Argyle International Airport	Кингстаун	Kingstown	VC	13.15972	-61.14880	41	America/St_Vincent	3
@@ -1067,7 +1067,7 @@ VCA	VVCT	Can Tho International Airport	Кан Тхо	Can Tho	VN	10.08340	105.709
 VCE	LIPZ	Venice Marco Polo Airport	Venezia (VE)	Venezia (VE)	IT	45.50530	12.35190	2	Europe/Rome	3
 VCP	SBKP	Viracopos International Airport	Кампинас	Campinas	BR	-23.00740	-47.13450	661	America/Sao_Paulo	3
 VER	MMVR	General Heriberto Jara International Airport	Веракрус	Veracruz	MX	19.13959	-96.18860	27	America/Mexico_City	3
-VFA	FVFA	Victoria Falls International Airport	Victoria Falls	Victoria Falls	ZW	-18.09744	25.83687	1063	Africa/Harare	3
+VFA	FVFA	Victoria Falls International Airport	Виктория-Фолс	Victoria Falls	ZW	-18.09744	25.83687	1063	Africa/Harare	3
 VGA	VOBZ	Vijayawada International Airport	Виджаявада	Vijayawada	IN	16.53001	80.80489	24	Asia/Kolkata	3
 VIE	LOWW	Vienna International Airport	Вена	Vienna	AT	48.11030	16.56970	182	Europe/Vienna	3
 VIL	GMMH	Dakhla Airport	Дахла	Dakhla	EH	23.71830	-15.93200	10	Africa/El_Aaiun	3
@@ -1154,7 +1154,7 @@ AAX	SBAX	Romeu Zema Airport	Araxá	Araxá	BR	-19.56320	-46.96040	998	America/Sao
 AAY	OYGD	Al Ghaydah International Airport	Al Ghaydah	Al Ghaydah	YE	16.19334	52.17419	40	Asia/Muscat	2
 ABE	KABE	Lehigh Valley International Airport	Аллентаун	Allentown/Bethlehem	US	40.65177	-75.44280	119	America/New_York	2
 ABI	KABI	Abilene Regional Airport	Абилин	Abilene	US	32.41130	-99.68190	545	America/Chicago	2
-ABK	HAKD	Kebri Dahar Airport	Kebri Dahar	Kebri Dahar	ET	6.73258	44.24134	548	Africa/Addis_Ababa	2
+ABK	HAKD	Kebri Dahar Airport	Кэбри-Дэхар	Kebri Dahar	ET	6.73258	44.24134	548	Africa/Addis_Ababa	2
 ABL	PAFM	Ambler Airport	Ambler	Ambler	US	67.10553	-157.85534	101	America/Anchorage	2
 ABR	KABR	Aberdeen Regional Airport	Абердин	Aberdeen	US	45.44910	-98.42180	396	America/Chicago	2
 ABS	HEBL	Abu Simbel Airport	Abu Simbel	Abu Simbel	EG	22.37592	31.61173	187	Africa/Khartoum	2
@@ -1220,7 +1220,7 @@ AOO	KAOO	Altoona Blair County Airport	Алтуна	Altoona	US	40.29640	-78.32000
 AOR	WMKA	Sultan Abdul Halim Airport	Alor Satar	Alor Satar	MY	6.18967	100.39800	4	Asia/Kuala_Lumpur	2
 APF	KAPF	Naples Municipal Airport	Неаполь	Naples	US	26.15260	-81.77530	2	America/New_York	2
 APN	KAPN	Alpena County Regional Airport	Alpena	Alpena	US	45.07810	-83.56030	210	America/Detroit	2
-APO	SKLC	Antonio Roldán Betancur Airport	Carepa	Carepa	CO	7.81196	-76.71640	14	America/Bogota	2
+APO	SKLC	Antonio Roldán Betancur Airport	Карепа	Carepa	CO	7.81196	-76.71640	14	America/Bogota	2
 AQA	SBAQ	Araraquara Airport	Араракуара	Araraquara	BR	-21.81200	-48.13300	711	America/Sao_Paulo	2
 AQG	ZSAQ	Anqing Tianzhushan Airport / Anqing North Air Base	Аньцин	Anqing	CN	30.58220	117.05000	0	Asia/Shanghai	2
 ARC	PARC	Arctic Village Airport	Arctic Village	Arctic Village	US	68.11470	-145.57899	637	America/Anchorage	2
@@ -1234,7 +1234,7 @@ ARW	LRAR	Arad International Airport	Арад	Arad	RO	46.17614	21.26432	107	Europ
 ASD	MYAF	Andros Town Airport	Andros Town	Andros Town	BS	24.69790	-77.79560	1	America/Nassau	2
 ASE	KASE	Aspen-Pitkin County Airport (Sardy Field)	Aspen	Aspen	US	39.22320	-106.86900	2383	America/Denver	2
 ASI	FHAW	RAF Ascension Island	Cat Hill	Cat Hill	SH	-7.97018	-14.39274	84	Africa/Monrovia	2
-ASJ	RJKA	Amami Airport	Amami	Amami	JP	28.43060	129.71300	8	Asia/Tokyo	2
+ASJ	RJKA	Amami Airport	Амами	Amami	JP	28.43060	129.71300	8	Asia/Tokyo	2
 ASM	HHAS	Asmara International Airport	Асмэра	Asmara	ER	15.29190	38.91070	2335	Africa/Asmara	2
 ASO	HASO	Asosa Airport	Асоса	Asosa	ET	10.01850	34.58630	1554	Africa/Addis_Ababa	2
 ASP	YBAS	Alice Springs Airport	Алис-Спрингс	Alice Springs	AU	-23.80659	133.90343	545	Australia/Darwin	2
@@ -1259,7 +1259,7 @@ AWK	PWAK	Wake Island Airfield	Wake Island	Wake Island	UM	19.28244	166.63664	4	Pa
 AXA	TQPF	Clayton J. Lloyd International Airport	The Valley	The Valley	AI	18.20477	-63.05383	38	America/Antigua	2
 AXD	LGAL	Alexandroupoli Democritus Airport	Alexandroupolis	Alexandroupolis	GR	40.85590	25.95630	7	Europe/Athens	2
 AXF	ZBAL	Alxa Left Banner Bayanhot Airport	Bayanhot	Bayanhot	CN	38.74832	105.58416	1389	Asia/Shanghai	2
-AXJ	RJDA	Amakusa Airport	Amakusa	Amakusa	JP	32.48250	130.15900	103	Asia/Tokyo	2
+AXJ	RJDA	Amakusa Airport	Амакуса	Amakusa	JP	32.48250	130.15900	103	Asia/Tokyo	2
 AXM	SKAR	El Eden Airport	Армения	Armenia	CO	4.45278	-75.76640	1216	America/Bogota	2
 AXP	MYAP	Spring Point Airport	Spring Point	Spring Point	BS	22.44180	-73.97090	3	America/Grand_Turk	2
 AXR	NTGU	Arutua Airport			PF	-15.24830	-146.61700	2	Pacific/Tahiti	2
@@ -1286,7 +1286,7 @@ BBQ	TAPB	Burton-Nibbs International Airport	Codrington	Codrington	AG	17.62119	-6
 BCA	MUBA	Gustavo Rizo Airport	Баракоа	Baracoa	CU	20.36530	-74.50620	7	America/Havana	2
 BCH	WPEC	Baucau Airport	Baucau	Baucau	TL	-8.48648	126.39998	539	Asia/Dili	2
 BCI	YBAR	Barcaldine Airport	Barcaldine	Barcaldine	AU	-23.56627	145.30209	267	Australia/Brisbane	2
-BCO	HABC	Jinka Airport	Jinka	Jinka	ET	5.74965	36.56016	1363	Africa/Addis_Ababa	2
+BCO	HABC	Jinka Airport	Джинка	Jinka	ET	5.74965	36.56016	1363	Africa/Addis_Ababa	2
 BDB	YBUD	Bundaberg Airport	Бандаберг	Bundaberg	AU	-24.90504	152.32261	32	Australia/Brisbane	2
 BDH	OIBL	Bandar Lengeh International Airport	Bandar Lengeh	Bandar Lengeh	IR	26.53228	54.82484	20	Asia/Tehran	2
 BDO	WICC	Husein Sastranegara International Airport	Бандунг	Bandung	ID	-6.90063	107.57600	742	Asia/Jakarta	2
@@ -1323,7 +1323,7 @@ BHU	VABV	Bhavnagar Airport	Бхавнагаром	Bhavnagar	IN	21.75220	72.18520
 BHV	OPBW	Bahawalpur Airport	Бахавалпура	Bahawalpur	PK	29.34810	71.71800	119	Asia/Karachi	2
 BHY	ZGBH	Beihai Fucheng Airport	Бэйхай	Beihai	CN	21.53866	109.29368	22	Asia/Shanghai	2
 BIH	KBIH	Eastern Sierra Regional Airport	Bishop	Bishop	US	37.37310	-118.36400	1256	America/Los_Angeles	2
-BIK	WABB	Frans Kaisiepo Airport	Biak	Biak	ID	-1.19002	136.10800	14	Asia/Jayapura	2
+BIK	WABB	Frans Kaisiepo Airport	Биак	Biak	ID	-1.19002	136.10800	14	Asia/Jayapura	2
 BIL	KBIL	Billings Logan International Airport	Биллингс	Billings	US	45.80893	-108.54124	1113	America/Denver	2
 BIM	MYBS	South Bimini Airport	South Bimini	South Bimini	BS	25.69990	-79.26470	3	America/New_York	2
 BIQ	LFBZ	Biarritz Pays Basque airport	Биарриц	Biarritz	FR	43.46837	-1.52322	74	Europe/Paris	2
@@ -1678,7 +1678,7 @@ FEG	UZFF	Fergana International Airport	Фергана	Fergana	UZ	40.35880	71.745
 FEN	SBFN	Fernando de Noronha Airport	Fernando de Noronha	Fernando de Noronha	BR	-3.85453	-32.42302	58	America/Fortaleza	2
 FGU	NTGB	Fangatau Airport	Fangatau	Fangatau	PF	-15.82004	-140.88807	2	Pacific/Tahiti	2
 FIZ	YFTZ	Fitzroy Crossing Airport			AU	-18.18360	125.55978	112	Australia/Perth	2
-FKQ	WASF	Fakfak Airport	Fakfak	Fakfak	ID	-2.92051	132.26701	140	Asia/Jayapura	2
+FKQ	WASF	Fakfak Airport	Факфак	Fakfak	ID	-2.92051	132.26701	140	Asia/Jayapura	2
 FKS	RJSF	Fukushima Airport	Sukagawa	Sukagawa	JP	37.22740	140.43100	372	Asia/Tokyo	2
 FLA	SKFL	Gustavo Artunduaga Paredes Airport	Флоренсия	Florencia	CO	1.58919	-75.56440	244	America/Bogota	2
 FLG	KFLG	Flagstaff Pulliam Airport	Флагстафф	Flagstaff	US	35.13976	-111.66983	2137	America/Phoenix	2
@@ -1703,12 +1703,12 @@ FTE	SAWC	El Calafate - Commander Armando Tola International Airport	Эль Ка�
 FTU	FMSD	Tôlanaro Airport	Tôlanaro	Tôlanaro	MG	-25.03810	46.95610	8	Indian/Antananarivo	2
 FTW	KFTW	Fort Worth Meacham International Airport	Форт-Уэрт	Fort Worth	US	32.81992	-97.36082	216	America/Chicago	2
 FUG	ZSFY	Fuyang Xiguan Airport	Yingzhou, Fuyang	Yingzhou, Fuyang	CN	32.88216	115.73436	31	Asia/Shanghai	2
-FUJ	RJFE	Fukue Airport	Gotō	Goto	JP	32.66630	128.83299	83	Asia/Tokyo	2
+FUJ	RJFE	Fukue Airport	Гото	Goto	JP	32.66630	128.83299	83	Asia/Tokyo	2
 FUN	NGFU	Funafuti International Airport	Funafuti	Funafuti	TV	-8.52388	179.19698	2	Pacific/Fiji	2
 FUO	ZGFS	Foshan Shadi Airport	Фошань	Foshan (Nanhai)	CN	23.08250	113.07083	1	Asia/Shanghai	2
 FWA	KFWA	Fort Wayne International Airport	Форт-Уэйн	Fort Wayne	US	40.97890	-85.19446	248	America/Indiana/Indianapolis	2
 FYJ	ZYFY	Fuyuan Dongji Airport	Фуюань	Fuyuan	CN	48.19722	134.36298	0	Asia/Shanghai	2
-FYN	ZWFY	Fuyun Koktokay Airport	Fuyun	Fuyun	CN	46.80417	89.51201	939	Asia/Shanghai	2
+FYN	ZWFY	Fuyun Koktokay Airport	Кёктокай	Fuyun	CN	46.80417	89.51201	939	Asia/Shanghai	2
 FYU	PFYU	Fort Yukon Airport	Fort Yukon	Fort Yukon	US	66.57165	-145.24999	131	America/Anchorage	2
 GAJ	RJSC	Yamagata Airport	Хигасине	Higashine	JP	38.41190	140.37100	107	Asia/Tokyo	2
 GAL	PAGA	Edward G. Pitka Sr Airport	Galena	Galena	US	64.73620	-156.93700	46	America/Anchorage	2
@@ -1723,7 +1723,7 @@ GCI	EGJB	Guernsey Airport	Сент-Питер-Порт	Saint Peter Port	GG	49.43
 GCK	KGCK	Garden City Regional Airport	Гарден Сити	Garden City	US	37.92750	-100.72400	881	America/Chicago	2
 GCN	KGCN	Grand Canyon National Park Airport	Grand Canyon - Tusayan	Grand Canyon - Tusayan	US	35.95240	-112.14700	2014	America/Phoenix	2
 GDB	VAGD	Gondia Airport	Гондия	Gondia	IN	21.52682	80.29035	300	Asia/Kolkata	2
-GDE	HAGO	Gode Airport	Gode	Gode	ET	5.93513	43.57860	254	Africa/Addis_Ababa	2
+GDE	HAGO	Gode Airport	Годе	Gode	ET	5.93513	43.57860	254	Africa/Addis_Ababa	2
 GDQ	HAGN	Gondar Airport	Azezo	Azezo	ET	12.51990	37.43400	1965	Africa/Addis_Ababa	2
 GDT	MBGT	JAGS McCartney International Airport	Cockburn Town	Cockburn Town	TC	21.44450	-71.14230	3	America/Grand_Turk	2
 GDV	KGDV	Dawson Community Airport	Glendive	Glendive	US	47.13766	-104.80691	749	America/Chicago	2
@@ -1863,7 +1863,7 @@ HTY	LTDA	Hatay Airport	Антиохия	Antakya	TR	36.36079	36.28559	81	Europe/I
 HUH	NTTH	Huahine-Fare Airport	Fare	Fare	PF	-16.68708	-151.02159	2	Pacific/Tahiti	2
 HUO	ZBHZ	Holingol Huolinhe Airport	Holingol	Holingol	CN	45.48722	119.40722	0	Asia/Shanghai	2
 HUU	SPNC	Alferez Fap David Figueroa Fernandini Airport	Huánuco	Huánuco	PE	-9.87881	-76.20480	1850	America/Lima	2
-HUY	EGNJ	Humberside Airport	Grimsby	Grimsby, Lincolnshire	GB	53.57615	-0.34954	36	Europe/London	2
+HUY	EGNJ	Humberside Airport	Гримсби	Grimsby, Lincolnshire	GB	53.57615	-0.34954	36	Europe/London	2
 HUZ	ZGHZ	Huizhou Pingtan Airport	Хуэйчжоу	Huizhou (Pingtan)	CN	23.05000	114.60000	15	Asia/Shanghai	2
 HVB	YHBA	Hervey Bay Airport	Харви-Бей	Hervey Bay	AU	-25.32013	152.88066	18	Australia/Brisbane	2
 HVD	ZMKD	Khovd Airport	Ховд	Khovd	MN	47.95410	91.62820	1492	Asia/Hovd	2
@@ -1893,7 +1893,7 @@ IGR	SARI	Cataratas Del Iguazú International Airport	Пуэрто-Игуасу	P
 IGT	URMS	Magas Airport	Сунжа	Sunzha	RU	43.32327	45.01257	355	Europe/Moscow	2
 IJK	USII	Izhevsk Airport	Ижевск	Izhevsk	RU	56.83452	53.46217	161	Europe/Samara	2
 IKG	UCFK	Karakol International Airport	Каракол	Karakol	KG	42.50810	78.40780	1703	Asia/Bishkek	2
-IKI	RJDB	Iki Airport	Iki	Iki	JP	33.74900	129.78500	12	Asia/Tokyo	2
+IKI	RJDB	Iki Airport	Ики	Iki	JP	33.74900	129.78500	12	Asia/Tokyo	2
 IKS	UEST	Tiksi Airport	Tiksi	Tiksi	RU	71.69770	128.90300	7	Asia/Yakutsk	2
 ILD	LEDA	Lleida-Alguaire Airport	Лерида	Lleida	ES	41.72819	0.53502	351	Europe/Madrid	2
 ILG	KILG	Wilmington Airport	Уилмингтон	Wilmington	US	39.67870	-75.60650	24	America/New_York	2
@@ -2037,7 +2037,7 @@ KHX	UG-0002	Savannah Airstrip	Kihihi	Kihihi	UG	-0.71650	29.69970	1097	Africa/Kam
 KIR	EIKY	Kerry Airport	Farranfore	Farranfore	IE	52.18090	-9.52378	34	Europe/Dublin	2
 KJB	VOKU	Kurnool Airport	Orvakal	Orvakal	IN	15.71629	78.16923	280	Asia/Kolkata	2
 KJH	ZUKJ	Kaili Huangping Airport	Кайли	Kaili  (Huangping)	CN	26.97200	107.98800	949	Asia/Shanghai	2
-KJI	ZWKN	Burqin Kanas Airport	Burqin	Burqin	CN	48.22230	86.99590	1195	Asia/Urumqi	2
+KJI	ZWKN	Burqin Kanas Airport	Бурчун	Burqin	CN	48.22230	86.99590	1195	Asia/Urumqi	2
 KJT	WICA	Kertajati International Airport	Kertajati	Kertajati	ID	-6.64738	108.16556	40	Asia/Jakarta	2
 KKC	VTUK	Khon Kaen Airport	Кхонкэн	Khon Kaen	TH	16.46660	102.78400	204	Asia/Bangkok	2
 KKE	NZKK	Kerikeri Airport	Kerikeri	Kerikeri	NZ	-35.25915	173.91332	149	Pacific/Auckland	2
@@ -2123,7 +2123,7 @@ LBE	KLBE	Arnold Palmer Regional Airport	Latrobe	Latrobe	US	40.27590	-79.40480	36
 LBF	KLBF	North Platte Regional Airport Lee Bird Field	Норт-Платт	North Platte	US	41.12620	-100.68400	846	America/Chicago	2
 LBG	LFPB	Paris-Le Bourget International Airport	Париж	Paris	FR	48.96228	2.43654	66	Europe/Paris	2
 LBL	KLBL	Liberal Mid-America Regional Airport	Либеральная	Liberal	US	37.04420	-100.96000	879	America/Chicago	2
-LBS	NFNL	Labasa Airport	Labasa	Labasa	FJ	-16.46670	179.34000	13	Pacific/Fiji	2
+LBS	NFNL	Labasa Airport	Ламбаса	Labasa	FJ	-16.46670	179.34000	13	Pacific/Fiji	2
 LBU	WBKL	Labuan Airport	Виктория	Labuan	MY	5.30167	115.24833	30	Asia/Kuching	2
 LCE	MHLC	Golosón International Airport	Ла-Сейба	La Ceiba	HN	15.74250	-86.85300	11	America/Tegucigalpa	2
 LCG	LECO	A Coruña Airport	Кульередо	Culleredo	ES	43.30210	-8.37726	99	Europe/Madrid	2
@@ -2145,14 +2145,14 @@ LER	YLST	Leinster Airport			AU	-27.84330	120.70300	497	Australia/Perth	2
 LET	SKLT	Alfredo Vásquez Cobo International Airport	Летиция	Leticia	CO	-4.19115	-69.94200	84	America/Bogota	2
 LEU	LESU	Pirineus - la Seu d'Urgel Airport	La Seu d'Urgell Pyrenees and Andorra	La Seu d'Urgell Pyrenees and Andorra	ES	42.33860	1.40917	800	Europe/Andorra	2
 LEX	KLEX	Blue Grass Airport	Лексингтон	Lexington	US	38.03507	-84.60674	298	America/New_York	2
-LFM	OISR	Lamerd Airport	Lamerd	Lamerd	IR	27.37270	53.18880	407	Asia/Tehran	2
+LFM	OISR	Lamerd Airport	Ламерд	Lamerd	IR	27.37270	53.18880	407	Asia/Tehran	2
 LFQ	ZBLF	Linfen Yaodu Airport	Линьфынь	Linfen (Yaodu)	CN	36.13263	111.64124	452	Asia/Shanghai	2
 LFT	KLFT	Lafayette Regional Airport	Лафайет	Lafayette	US	30.20530	-91.98760	12	America/Chicago	2
 LGG	EBLG	Liège Airport	Grâce-Hollogne	Grâce-Hollogne	BE	50.63857	5.44390	200	Europe/Brussels	2
 LGI	MYLD	Deadman's Cay Airport	Deadman's Cay	Deadman's Cay	BS	23.17900	-75.09360	2	America/Havana	2
 LHG	YLRD	Lightning Ridge Airport			AU	-29.45286	147.97715	164	Australia/Sydney	2
 LHL	UBLC	Lachin International Airport	Lachin	Lachin	AZ	39.88379	46.36314	1699	Asia/Baku	2
-LHS	SAVH	Las Heras Airport	Las Heras	Las Heras	AR	-46.53852	-68.96532	329	America/Argentina/Rio_Gallegos	2
+LHS	SAVH	Las Heras Airport	Лас-Эрас	Las Heras	AR	-46.53852	-68.96532	329	America/Argentina/Rio_Gallegos	2
 LIF	NWWL	Lifou Airport	Lifou	Lifou	NC	-20.77456	167.23933	28	Pacific/Noumea	2
 LIG	LFBL	Limoges Airport	Лимож	Limoges/Bellegarde	FR	45.86280	1.17944	396	Europe/Paris	2
 LIO	MRLM	Limón International Airport	Limón	Limón	CR	9.95796	-83.02200	2	America/Costa_Rica	2
@@ -2180,7 +2180,7 @@ LRD	KLRD	Laredo International Airport	Ларедо	Laredo	US	27.54380	-99.46160	
 LRE	YLRE	Longreach Airport	Longreach	Longreach	AU	-23.43202	144.27749	191	Australia/Brisbane	2
 LRH	LFBH	La Rochelle Île de Ré Airport	Ла-Рошель	La Rochelle	FR	46.17920	-1.19528	22	Europe/Paris	2
 LRL	DXNG	Niamtougou International Airport	Ниамтугу	Niamtougou	TG	9.76667	1.09094	461	Africa/Lome	2
-LRR	OISL	Lar Airport	Lār	Lar	IR	27.67470	54.38330	804	Asia/Tehran	2
+LRR	OISL	Lar Airport	Лар	Lar	IR	27.67470	54.38330	804	Asia/Tehran	2
 LRU	KLRU	Las Cruces International Airport	Лас-Крусес	Las Cruces	US	32.28940	-106.92200	1358	America/Denver	2
 LSC	SCSE	La Florida Airport	La Serena-Coquimbo	La Serena-Coquimbo	CL	-29.91620	-71.19950	146	America/Santiago	2
 LSE	KLSE	La Crosse Regional Airport	Ла-Кросс	La Crosse	US	43.87900	-91.25670	199	America/Chicago	2
@@ -2417,7 +2417,7 @@ NQY	EGHQ	Cornwall Airport Newquay	Newquay	Newquay, Cornwall	GB	50.44060	-4.99541
 NRA	YNAR	Narrandera Airport	Narrandera	Narrandera	AU	-34.70220	146.51199	144	Australia/Sydney	2
 NRK	ESSP	Norrköping Airport	Norrköping	Norrköping	SE	58.58630	16.25060	9	Europe/Stockholm	2
 NRR	TJRV	José Aponte de la Torre Airport	Ceiba	Ceiba	PR	18.24726	-65.63979	11	America/Puerto_Rico	2
-NSH	OINN	Nowshahr Airport	Nowshahr	Nowshahr	IR	36.66429	51.46273	-18	Asia/Tehran	2
+NSH	OINN	Nowshahr Airport	Ноушехр	Nowshahr	IR	36.66429	51.46273	-18	Asia/Tehran	2
 NSN	NZNS	Nelson Airport	Нельсон	Nelson	NZ	-41.29671	173.22432	5	Pacific/Auckland	2
 NST	VTSF	Nakhon Si Thammarat Airport	Накхонситхаммарат	Nakhon Si Thammarat	TH	8.53962	99.94470	3	Asia/Bangkok	2
 NTG	ZSNT	Nantong Xingdong International Airport	Наньтун	Nantong (Tongzhou)	CN	32.07357	120.98008	4	Asia/Shanghai	2
@@ -2430,7 +2430,7 @@ NVA	SKNV	Benito Salas Airport	Нейва	Neiva	CO	2.95015	-75.29400	446	America/
 NVI	UZSA	Navoi International Airport	Navoi	Navoi	UZ	40.11760	65.17266	347	Asia/Samarkand	2
 NWI	EGSH	Norwich Airport	Норидж	Norwich, Norfolk	GB	52.67580	1.28278	35	Europe/London	2
 NYA	USHN	Nyagan Airport	Нягань	Nyagan	RU	62.11000	65.61500	110	Asia/Yekaterinburg	2
-NYI	DGSN	Sunyani Airport	Sunyani	Sunyani	GH	7.36183	-2.32876	309	Africa/Accra	2
+NYI	DGSN	Sunyani Airport	Суньяни	Sunyani	GH	7.36183	-2.32876	309	Africa/Accra	2
 NYK	HKNL	Nanyuki Civil Airport	Gathiuru	Gathiuru	KE	-0.06235	37.04130	1905	Africa/Nairobi	2
 NYM	USMM	Nadym Airport	Надым	Nadym	RU	65.48090	72.69890	14	Asia/Yekaterinburg	2
 NZC	SPZA	Maria Reiche Neuman Airport	Наска	Nazca	PE	-14.85400	-74.96150	566	America/Lima	2
@@ -2490,7 +2490,7 @@ OTZ	PAOT	Ralph Wien Memorial Airport	Kotzebue	Kotzebue	US	66.88470	-162.59900	4	
 OUZ	GQPZ	Tazadit Airport	Zouérate	Zouérate	MR	22.75735	-12.48223	341	Africa/Nouakchott	2
 OVS	USHS	Sovetskiy Airport	Советский	Sovetskiy	RU	61.32662	63.60191	106	Asia/Yekaterinburg	2
 OWB	KOWB	Owensboro Daviess County Airport	Овенсборо	Owensboro	US	37.74010	-87.16680	124	America/Chicago	2
-OYE	FOGO	Oyem Airport	Oyem	Oyem	GA	1.54311	11.58140	657	Africa/Libreville	2
+OYE	FOGO	Oyem Airport	Оем	Oyem	GA	1.54311	11.58140	657	Africa/Libreville	2
 OZC	RPMO	Labo Airport	Ozamiz	Ozamiz	PH	8.17851	123.84200	22	Asia/Manila	2
 PAB	VEBU	Bilaspur Airport	Биласпура	Bilaspur	IN	21.98840	82.11100	274	Asia/Kolkata	2
 PAC	MPMG	Marcos A. Gelabert International Airport	Albrook	Albrook	PA	8.97334	-79.55560	9	America/Panama	2
@@ -2600,7 +2600,7 @@ PUU	SKAS	Tres De Mayo Airport	Puerto Asís	Puerto Asís	CO	0.50523	-76.50080	248
 PUW	KPUW	Pullman-Moscow Regional Airport	Пулман	Pullman	US	46.74160	-117.11163	779	America/Los_Angeles	2
 PUZ	MNPC	Puerto Cabezas Airport	Пуэрто-Кабесас	Puerto Cabezas	NI	14.04720	-83.38670	15	America/Managua	2
 PVA	SKPV	El Embrujo Airport	Providencia	Providencia	CO	13.35746	-81.35798	3	America/Bogota	2
-PVK	LGPZ	Aktion National Airport	Preveza	Preveza	GR	38.92550	20.76530	3	Europe/Athens	2
+PVK	LGPZ	Aktion National Airport	Превеза	Preveza	GR	38.92550	20.76530	3	Europe/Athens	2
 PVU	KPVU	Provo Municipal Airport	Прово	Provo	US	40.21889	-111.72244	1370	America/Denver	2
 PWE	UHMP	Pevek Airport	Apapelgino	Apapelgino	RU	69.78330	170.59700	3	Asia/Anadyr	2
 PXM	MMPS	Puerto Escondido International Airport	Пуэрто-Эскондидо	Puerto Escondido	MX	15.87681	-97.08910	89	America/Mexico_City	2
@@ -2688,7 +2688,7 @@ RVK	ENRM	Rørvik Airport, Ryum	Rørvik	Rørvik	NO	64.83830	11.14610	4	Europe/Osl
 RVY	SURV	Pres. Gral. Óscar D. Gestido Binational Airport	Ривера	Rivera/Santana do Livramento	UY	-30.97460	-55.47620	217	America/Montevideo	2
 RXS	RPVR	Roxas Airport	Рохас	Roxas City	PH	11.59770	122.75200	3	Asia/Manila	2
 RYK	OPRK	Shaikh Zaid Airport	Рахимъярхан	Rahim Yar Khan	PK	28.38390	70.27960	82	Asia/Karachi	2
-RZR	OINR	Ramsar Airport	Ramsar	Ramsar	IR	36.90701	50.68732	-21	Asia/Tehran	2
+RZR	OINR	Ramsar Airport	Рамсар	Ramsar	IR	36.90701	50.68732	-21	Asia/Tehran	2
 RZV	LTFO	Rize–Artvin Airport	Ризе	Rize	TR	41.17977	40.84880	4	Europe/Istanbul	2
 SAB	TNCS	Juancho E. Yrausquin Airport	Zion's Hill	Zion's Hill	BQ	17.64533	-63.22051	18	America/Antigua	2
 SAF	KSAF	Santa Fe Municipal Airport	Санта-Фе	Santa Fe	US	35.61710	-106.08900	1934	America/Denver	2
@@ -2731,7 +2731,7 @@ SHB	RJCN	Nakashibetsu Airport	Накасибецу	Nakashibetsu	JP	43.57750	144.
 SHD	KSHD	Shenandoah Valley Regional Airport	Weyers Cave	Weyers Cave	US	38.26380	-78.89640	366	America/New_York	2
 SHI	RORS	Shimojishima Airport	Миякодзима	Miyakojima	JP	24.82670	125.14500	16	Asia/Tokyo	2
 SHL	VEBI	Shillong Airport	Шиллонг	Shillong	IN	25.70360	91.97870	886	Asia/Kolkata	2
-SHM	RJBD	Nanki Shirahama Airport	Shirahama	Shirahama	JP	33.66220	135.36400	90	Asia/Tokyo	2
+SHM	RJBD	Nanki Shirahama Airport	Сирахама	Shirahama	JP	33.66220	135.36400	90	Asia/Tokyo	2
 SHR	KSHR	Sheridan County Airport	Шеридан	Sheridan	US	44.76920	-106.98000	1225	America/Denver	2
 SHS	ZHJZ	Jingzhou Shashi Airport	Цзинчжоу	Jingzhou (Shashi)	CN	30.29281	112.44854	28	Asia/Shanghai	2
 SHV	KSHV	Shreveport Regional Airport	Шревепорт	Shreveport	US	32.44475	-93.82674	78	America/Chicago	2
@@ -2792,12 +2792,12 @@ SQG	WIOS	Tebelian Airport	Sintang	Sintang	ID	-0.04521	111.45805	29	Asia/Pontiana
 SQJ	ZSSM	Sanming Shaxian Airport	Саньмин	Sanming (Sha)	CN	26.42630	117.83360	252	Asia/Shanghai	2
 SQL	KSQL	San Carlos Airport	Сан-Карлос	San Carlos	US	37.51313	-122.25084	1	America/Los_Angeles	2
 SRP	ENSO	Stord Airport, Sørstokken	Leirvik	Leirvik	NO	59.79190	5.34085	48	Europe/Oslo	2
-SRT	HUSO	Soroti Airport	Soroti	Soroti	UG	1.72769	33.62280	1126	Africa/Kampala	2
+SRT	HUSO	Soroti Airport	Сороти	Soroti	UG	1.72769	33.62280	1126	Africa/Kampala	2
 SRX	HLGD	Sirt International Airport / Ghardabiya Airbase	Sirt	Sirt	LY	31.05858	16.59709	81	Africa/Tripoli	2
 SRY	OINZ	Sari Dasht-e Naz International Airport	Сари	Sari	IR	36.64441	53.18876	10	Asia/Tehran	2
 SRZ	SLET	El Trompillo Airport	Santa Cruz	Santa Cruz	BO	-17.81160	-63.17150	417	America/La_Paz	2
 SSJ	ENST	Sandnessjøen Airport, Stokka	Alstahaug	Alstahaug	NO	65.95680	12.46890	17	Europe/Oslo	2
-SST	SAZL	Santa Teresita Airport	Santa Teresita	Santa Teresita	AR	-36.54230	-56.72180	2	America/Argentina/Buenos_Aires	2
+SST	SAZL	Santa Teresita Airport	Санта-Тересита	Santa Teresita	AR	-36.54230	-56.72180	2	America/Argentina/Buenos_Aires	2
 SSY	FNBC	Mbanza Congo Airport	Mbanza Congo	Mbanza Congo	AO	-6.26990	14.24700	566	Africa/Luanda	2
 STC	KSTC	Saint Cloud Regional Airport	Сент Клауд	Saint Cloud	US	45.54660	-94.05990	314	America/Chicago	2
 STD	SVSO	Mayor Buenaventura Vivas International Airport	Santo Domingo	Santo Domingo	VE	7.56538	-72.03510	330	America/Caracas	2
@@ -2816,9 +2816,9 @@ SVC	KSVC	Grant County Airport	Silver City	Silver City	US	32.63670	-108.15474	165
 SVI	SKSV	Eduardo Falla Solano Airport	San Vicente Del Caguán	San Vicente Del Caguán	CO	2.15217	-74.76630	280	America/Bogota	2
 SVJ	ENSH	Svolvær Airport, Helle	Svolvær	Svolvær	NO	68.24330	14.66920	8	Europe/Oslo	2
 SVL	EFSA	Savonlinna Airport	Савонлинна	Savonlinna	FI	61.94310	28.94510	94	Europe/Helsinki	2
-SVZ	SVSA	Juan Vicente Gómez International Airport	San Antonio del Táchira	San Antonio del Tachira	VE	7.84081	-72.43988	399	America/Caracas	2
+SVZ	SVSA	Juan Vicente Gómez International Airport	Сан-Антонио-дель-Тачира	San Antonio del Tachira	VE	7.84081	-72.43988	399	America/Caracas	2
 SWO	KSWO	Stillwater Regional Airport	Стиллватер	Stillwater	US	36.16213	-97.08558	304	America/Chicago	2
-SYO	RJSY	Shonai Airport	Shonai	Shonai	JP	38.81220	139.78700	26	Asia/Tokyo	2
+SYO	RJSY	Shonai Airport	Сёнай	Shonai	JP	38.81220	139.78700	26	Asia/Tokyo	2
 SYQ	MRPV	Tobías Bolaños International Airport	Сан-Хосе	San Jose	CR	9.95705	-84.13980	1001	America/Costa_Rica	2
 SYS	UERS	Saskylakh Airport	Saskylakh	Saskylakh	RU	71.92790	114.08000	0	Asia/Yakutsk	2
 SYY	EGPO	Stornoway Airport	Stornoway, Western Isles	Stornoway, Western Isles	GB	58.21560	-6.33111	7	Europe/London	2
@@ -2840,7 +2840,7 @@ TBI	MYCB	New Bight Airport	Cat Island	Cat Island	BS	24.31530	-75.45230	1	America
 TBJ	DTKA	Tabarka-Aïn Draham International Airport	Табарка	Tabarka	TN	36.98000	8.87694	70	Africa/Tunis	2
 TBN	KTBN	Waynesville-St. Robert Regional Airport-Forney Field	Форт Леонард Вуд	Fort Leonard Wood	US	37.74160	-92.14070	353	America/Chicago	2
 TBP	SPME	Captain Pedro Canga Rodríguez International Airport	Тумбес	Tumbes	PE	-3.55207	-80.38109	35	America/Lima	2
-TBT	SBTT	Tabatinga International Airport	Tabatinga	Tabatinga	BR	-4.25567	-69.93580	80	America/Manaus	2
+TBT	SBTT	Tabatinga International Airport	Табатинга	Tabatinga	BR	-4.25567	-69.93580	80	America/Manaus	2
 TCA	YTNK	Tennant Creek Airport	Tennant Creek	Tennant Creek	AU	-19.63440	134.18300	376	Australia/Darwin	2
 TCB	MYAT	Treasure Cay Airport	Treasure Cay	Treasure Cay	BS	26.74530	-77.39130	2	America/Nassau	2
 TCO	SKCO	La Florida Airport	Тумако	Tumaco	CO	1.81442	-78.74920	2	America/Bogota	2
@@ -2968,7 +2968,7 @@ UGU	ID-ZGP	Bilorai Airport	Bilogai	Bilogai	ID	-3.73950	137.03118	2239	Asia/Jayap
 UIB	SKUI	El Caraño Airport	Quibdó	Quibdó	CO	5.69076	-76.64120	62	America/Bogota	2
 UIH	VVPC	Phu Cat Airport	Quy Nohn	Quy Nohn	VN	13.95500	109.04200	24	Asia/Ho_Chi_Minh	2
 UIN	KUIN	Quincy Regional Airport Baldwin Field	Куинси	Quincy	US	39.94270	-91.19460	234	America/Chicago	2
-UKE	VEUK	Utkela Airport	Bhawānipatna	Bhawanipatna	IN	20.09778	83.18333	208	Asia/Kolkata	2
+UKE	VEUK	Utkela Airport	Бхаванипатна	Bhawanipatna	IN	20.09778	83.18333	208	Asia/Kolkata	2
 UKX	UITT	Ust-Kut Airport	Ust-Kut	Ust-Kut	RU	56.85670	105.73000	666	Asia/Irkutsk	2
 ULG	ZMUL	Ölgii Mongolei International Airport	Ölgii	Ölgii	MN	48.99330	89.92250	1747	Asia/Hovd	2
 ULK	UERL	Lensk Airport	Ленск	Lensk	RU	60.72359	114.82532	244	Asia/Yakutsk	2
@@ -3007,7 +3007,7 @@ VAN	LTCI	Van Ferit Melen Airport	Ван	Van	TR	38.46820	43.33230	1670	Europe/Ist
 VAQ	UNIW	Vanavara Airport	Vanavara	Vanavara	RU	60.35623	102.30964	271	Asia/Krasnoyarsk	2
 VAS	LTAR	Sivas Nuri Demirağ Airport	Сивас	Sivas	TR	39.81380	36.90350	1596	Europe/Istanbul	2
 VAW	ENSS	Vardø Airport, Svartnes	Vardø	Vardø	NO	70.35540	31.04490	12	Europe/Moscow	2
-VBS	LIPO	Brescia Gabriele d'Annunzio Airport	Montichiari	Montichiari (BS)	IT	45.42890	10.33060	108	Europe/Rome	2
+VBS	LIPO	Brescia Gabriele d'Annunzio Airport	Монтикьяри	Montichiari (BS)	IT	45.42890	10.33060	108	Europe/Rome	2
 VCS	VVCS	Con Dao Airport	Con Dao	Con Dao	VN	8.73183	106.63300	6	Asia/Ho_Chi_Minh	2
 VCT	KVCT	Victoria Regional Airport	Виктория	Victoria	US	28.85260	-96.91850	35	America/Chicago	2
 VDC	SBVC	Glauber de Andrade Rocha Airport	Vitória da Conquista	Vitória da Conquista	BR	-14.90789	-40.91480	896	America/Bahia	2
@@ -3073,7 +3073,7 @@ WKJ	RJCW	Wakkanai Airport	Вакканай	Wakkanai	JP	45.40420	141.80099	9	Asia
 WKK	5A8	Aleknagik / New Airport	Aleknagik	Aleknagik	US	59.28260	-158.61800	20	America/Anchorage	2
 WMN	FMNR	Maroantsetra Airport	Маруанцентре	Maroantsetra	MG	-15.43774	49.68908	2	Indian/Antananarivo	2
 WMT	ZUMT	Zunyi Maotai Airport	Цзуньи	Zunyi	CN	27.96184	106.43542	1239	Asia/Shanghai	2
-WMX	WAVV	Wamena Airport	Wamena	Wamena	ID	-4.09732	138.95242	1656	Asia/Jayapura	2
+WMX	WAVV	Wamena Airport	Вамена	Wamena	ID	-4.09732	138.95242	1656	Asia/Jayapura	2
 WNI	WAWD	Matahora Airport	Wangi-wangi Island	Wangi-wangi Island	ID	-5.29212	123.63623	26	Asia/Makassar	2
 WNP	RPUN	Naga Airport	Наги	Naga	PH	13.58490	123.27000	43	Asia/Manila	2
 WNR	YWDH	Windorah Airport	Windorah	Windorah	AU	-25.41064	142.66843	137	Australia/Brisbane	2
@@ -3159,7 +3159,7 @@ YKO	LTCW	Hakkari Yüksekova Airport	Хаккари	Hakkari	TR	37.54970	44.23810	
 YLK	CYLS	Barrie-Lake Simcoe Regional Airport	Барри	Barrie	CA	44.48506	-79.55466	296	America/Toronto	2
 YLL	CYLL	Lloydminster Airport	Ллойдминстер	Lloydminster	CA	53.30920	-110.07300	668	America/Edmonton	2
 YLX	ZGYL	Yulin Fumian Airport	Юйлинь	Yulin	CN	22.43304	110.12000	99	Asia/Shanghai	2
-YMM	CYMM	Fort McMurray International Airport	Fort McMurray	Fort McMurray	CA	56.65330	-111.22200	369	America/Edmonton	2
+YMM	CYMM	Fort McMurray International Airport	Форт-Мак-Марри	Fort McMurray	CA	56.65330	-111.22200	369	America/Edmonton	2
 YMO	CYMO	Moosonee Airport	Moosonee	Moosonee	CA	51.29110	-80.60780	9	America/Toronto	2
 YMS	SPMS	Moises Benzaquen Rengifo Airport	Юримагуас	Yurimaguas	PE	-5.89377	-76.11820	178	America/Lima	2
 YMT	CYMT	Chapais Airport	Chibougamau	Chibougamau	CA	49.77190	-74.52810	387	America/Toronto	2
@@ -3248,7 +3248,7 @@ YZY	ZLZY	Zhangye Ganzhou Airport	Чжанъе	Zhangye (Ganzhou)	CN	38.80190	100.
 ZAL	SCVD	Pichoy Airport	Вальдивия	Valdivia	CL	-39.65000	-73.08610	17	America/Santiago	2
 ZAT	ZPZT	Zhaotong Zhaoyang Airport	Чжаотун	Zhaotong	CN	27.20584	103.69151	0	Asia/Shanghai	2
 ZBF	CZBF	Bathurst Airport	South Tetagouche	South Tetagouche	CA	47.62970	-65.73890	58	America/Moncton	2
-ZBR	OIZC	Chabahar Konarak International Airport	Konārak	Konarak	IR	25.44319	60.38217	3	Asia/Tehran	2
+ZBR	OIZC	Chabahar Konarak International Airport	Конарек	Konarak	IR	25.44319	60.38217	3	Asia/Tehran	2
 ZCL	MMZC	General Leobardo C. Ruiz International Airport	Сакатекас	Zacatecas	MX	22.89494	-102.68715	2176	America/Mexico_City	2
 ZEL	CBBC	Bella Bella (Campbell Island) Airport	Bella Bella	Bella Bella	CA	52.18500	-128.15699	42	America/Vancouver	2
 ZHY	ZLZW	Zhongwei Shapotou Airport	Чжунвэй	Zhongwei (Shapotou)	CN	37.57312	105.15445	1246	Asia/Shanghai	2
@@ -3311,7 +3311,7 @@ AKK	PAKH	Akhiok Airport	Akhiok	Akhiok	US	56.93870	-154.18300	13	America/Anchorag
 AKS	AGGA	Gwaunaru'u Airport	Auki	Auki	SB	-8.70257	160.68201	1	Pacific/Guadalcanal	1
 AKT	LCRA	RAF Akrotiri	Akrotiri	Akrotiri	CY	34.59040	32.98790	23	Asia/Nicosia	1
 AKV	CYKO	Akulivik Airport	Akulivik	Akulivik	CA	60.81860	-78.14860	22	America/Toronto	1
-AKW	OIAG	Aghajari Airport	Omīdīyeh	Omidiyeh	IR	30.74440	49.67720	26	Asia/Tehran	1
+AKW	OIAG	Aghajari Airport	Омидийе	Omidiyeh	IR	30.74440	49.67720	26	Asia/Tehran	1
 ALI	KALI	Alice International Airport	Алис	Alice	US	27.74090	-98.02690	54	America/Chicago	1
 ALJ	FAAB	Alexander Bay Airport	Alexander Bay	Alexander Bay	ZA	-28.57500	16.53330	29	Africa/Windhoek	1
 ALM	KALM	Alamogordo White Sands Regional Airport	Аламогордо	Alamogordo	US	32.83782	-105.99315	1280	America/Denver	1
@@ -3340,7 +3340,7 @@ ARD	WATM	Alor Island - Mali Airport	Kabola	Kabola	ID	-8.13234	124.59700	3	Asia/M
 ARE	TJAB	Antonio Nery Juarbe Pol Airport	Арресибо	Arecibo	PR	18.45085	-66.67577	7	America/Puerto_Rico	1
 ARX	SBAC	Aracati Dragão do Mar Regional Airport	Аракати	Aracati	BR	-4.56890	-37.80513	39	America/Fortaleza	1
 ARY	YARA	Ararat Airport	Ararat	Ararat	AU	-37.30998	142.98869	307	Australia/Melbourne	1
-ASA	HHSB	Assab International Airport	Assab	Assab	ER	13.07180	42.64500	14	Africa/Asmara	1
+ASA	HHSB	Assab International Airport	Асэб	Assab	ER	13.07180	42.64500	14	Africa/Asmara	1
 ASK	DIYO	Yamoussoukro International Airport	Ямусукро	Yamoussoukro	CI	6.90314	-5.36610	213	Africa/Abidjan	1
 AST	KAST	Astoria Regional Airport	Astoria	Astoria	US	46.15800	-123.87900	4	America/Los_Angeles	1
 ATA	SPHZ	Comandante FAP German Arias Graziani Airport	Anta	Anta	PE	-9.34744	-77.59840	2772	America/Lima	1
@@ -3389,7 +3389,7 @@ BFE	EDLI	Bielefeld Airport	Билефельд	Bielefeld	DE	51.96472	8.54444	138	
 BFH	SBBI	Bacacheri Airport	Куритиба	Curitiba	BR	-25.40510	-49.23200	931	America/Sao_Paulo	1
 BFK	KBKF	Buckley Space Force Base	Аврора	Aurora	US	39.70170	-104.75200	1725	America/Denver	1
 BFM	KBFM	Mobile Downtown Airport	Мобил	Mobile	US	30.62680	-88.06810	7	America/Chicago	1
-BFO	FVCZ	Buffalo Range Airport	Chiredzi	Chiredzi	ZW	-21.00810	31.57860	433	Africa/Harare	1
+BFO	FVCZ	Buffalo Range Airport	Чиредзи	Chiredzi	ZW	-21.00810	31.57860	433	Africa/Harare	1
 BFP	KBVI	Beaver County Airport	Beaver Falls	Beaver Falls	US	40.77250	-80.39140	381	America/New_York	1
 BFQ	MPPI	Bahia Piña Airport	Puerto Piña	Puerto Piña	PA	7.58737	-78.17994	4	America/Bogota	1
 BFU	ZSBB	Bengbu Renheji Airport	Бэнбу	Bengbu	CN	32.84773	117.32024	30	Asia/Shanghai	1
@@ -3425,7 +3425,7 @@ BLT	YBTR	Blackwater Airport			AU	-23.60310	148.80701	200	Australia/Brisbane	1
 BLW	HCMN	Beledweyne Airport	Беледуэйне	Beledweyne	SO	4.76698	45.23880	170	Africa/Mogadishu	1
 BMG	KBMG	Monroe County Airport	Блумингтон	Bloomington	US	39.14600	-86.61670	257	America/Indiana/Indianapolis	1
 BMK	EDWR	Borkum Airport	Borkum	Borkum	DE	53.59639	6.70917	0	Europe/Amsterdam	1
-BMM	FOOB	Bitam Airport	Bitam	Bitam	GA	2.07564	11.49320	600	Africa/Libreville	1
+BMM	FOOB	Bitam Airport	Битам	Bitam	GA	2.07564	11.49320	600	Africa/Libreville	1
 BMO	VYBM	Banmaw Airport	Banmaw	Banmaw	MM	24.27044	97.24760	112	Asia/Yangon	1
 BMR	EDWZ	Baltrum Airport	Baltrum	Baltrum	DE	53.72485	7.37326	2	Europe/Berlin	1
 BMY	NWWC	Île Art - Waala Airport	Waala	Waala	NC	-19.72052	163.66108	93	Pacific/Noumea	1
@@ -3489,7 +3489,7 @@ BZK	UUBP	Bryansk International Airport	Брянск	Bryansk	RU	53.21440	34.17596
 BZU	FZKJ	Buta Zega Airport	Бут	Buta	CD	2.81806	24.79400	420	Africa/Lubumbashi	1
 BZY	LUBL	Bălți-Leadoveni International Airport	Bălți	Bălți	MD	47.83767	27.78111	231	Europe/Chisinau	1
 BZZ	EGVN	RAF Brize Norton	Carterton	Carterton, Oxfordshire	GB	51.75000	-1.58362	87	Europe/London	1
-CAF	SWCA	Carauari Airport	Carauari	Carauari	BR	-4.87147	-66.89755	108	America/Manaus	1
+CAF	SWCA	Carauari Airport	Карауари	Carauari	BR	-4.87147	-66.89755	108	America/Manaus	1
 CAQ	SKCU	Juan H White Airport	Кавказ	Caucasia	CO	7.96847	-75.19850	53	America/Bogota	1
 CAR	KCAR	Caribou Municipal Airport	Caribou	Caribou	US	46.87150	-68.01790	190	America/Moncton	1
 CAU	SNRU	Caruaru Airport	Каруару	Caruaru	BR	-8.28239	-36.01350	576	America/Recife	1
@@ -3573,7 +3573,7 @@ CTB	KCTB	Cut Bank International Airport	Cut Bank	Cut Bank	US	48.60866	-112.37818
 CTT	LFMQ	Le Castellet Airport	Le Castellet, Var	Le Castellet, Var	FR	43.25250	5.78519	423	Europe/Paris	1
 CUA	MMDA	Ciudad Constitución National Airport	Comondú	Comondú	MX	25.05380	-111.61500	64	America/Mazatlan	1
 CUB	KCUB	Jim Hamilton L.B. Owens Airport	Колумбия	Columbia	US	33.97050	-80.99520	58	America/New_York	1
-CUT	SAZW	Cutral-Co Airport	Cutral-Có	Cutral-Co	AR	-38.93970	-69.26460	649	America/Argentina/Salta	1
+CUT	SAZW	Cutral-Co Airport	Кутраль-Ко	Cutral-Co	AR	-38.93970	-69.26460	649	America/Argentina/Salta	1
 CVC	YCEE	Cleve Airport			AU	-33.70970	136.50501	179	Australia/Adelaide	1
 CVE	SKCV	Coveñas Airport	Coveñas	Coveñas	CO	9.40092	-75.69130	9	America/Bogota	1
 CVJ	MMCB	General Mariano Matamoros International Airport	Темиско	Temixco	MX	18.83392	-99.26182	1303	America/Mexico_City	1
@@ -3670,7 +3670,7 @@ EDF	PAED	Elmendorf Air Force Base	Анкоридж	Anchorage	US	61.25171	-149.80
 EDM	LFRI	La Roche-sur-Yon Les Ajoncs Airport	Ла-Рош-сюр-Йон	La Roche-sur-Yon	FR	46.70190	-1.37863	91	Europe/Paris	1
 EDR	YPMP	Pormpuraaw Airport	Pormpuraaw	Pormpuraaw	AU	-14.89645	141.60908	3	Australia/Brisbane	1
 EDW	KEDW	Edwards Air Force Base	Edwards	Edwards	US	34.91078	-117.88639	704	America/Los_Angeles	1
-EEA	SNCP	Planalto Serrano Regional Airport	Correia Pinto	Correia Pinto	BR	-27.63413	-50.35825	879	America/Sao_Paulo	1
+EEA	SNCP	Planalto Serrano Regional Airport	Коррея-Пинту	Correia Pinto	BR	-27.63413	-50.35825	879	America/Sao_Paulo	1
 EED	KEED	Needles Airport	Needles	Needles	US	34.76630	-114.62300	299	America/Phoenix	1
 EEK	PAEE	Eek Airport	Eek	Eek	US	60.21317	-162.04405	3	America/Anchorage	1
 EEN	KEEN	Dillant Hopkins Airport	Кин	Keene	US	42.89840	-72.27080	148	America/New_York	1
@@ -3780,7 +3780,7 @@ GBI	VOGB	Kalaburagi Airport	Гульбарга	Kalaburagi	IN	17.30815	76.96525	4
 GBT	OING	Gorgan Airport	Горган	Gorgan	IR	36.90940	54.40130	-7	Asia/Tehran	1
 GBZ	NZGB	Great Barrier Aerodrome	Claris	Claris	NZ	-36.24140	175.47200	6	Pacific/Auckland	1
 GCJ	FAGC	Grand Central Airport	Мидранд	Midrand	ZA	-25.98630	28.14010	1623	Africa/Johannesburg	1
-GDO	SVGD	Guasdualito Airport	Guasdualito	Guasdualito	VE	7.21083	-70.75639	130	America/Caracas	1
+GDO	SVGD	Guasdualito Airport	Гуасдуалито	Guasdualito	VE	7.21083	-70.75639	130	America/Caracas	1
 GEC	LCGK	Geçitkale Airbase	Lefkoniko (Geçitkale)	Lefkoniko (Geçitkale)	CY	35.23591	33.72009	44	Asia/Famagusta	1
 GFL	KGFL	Floyd Bennett Memorial Airport	Glens Falls	Glens Falls	US	43.34120	-73.61030	99	America/New_York	1
 GFN	YGFN	Clarence Valley Regional Airport	Графтон	Grafton	AU	-29.75480	153.03123	33	Australia/Sydney	1
@@ -3934,7 +3934,7 @@ ILF	CZBD	Ilford Airport	Ilford	Ilford	CA	56.05162	-95.61882	195	America/Regina	1
 ILN	KILN	Wilmington Airpark	Wilmington	Wilmington	US	39.42790	-83.79210	328	America/New_York	1
 ILZ	LZZI	Žilina-Dolný Hričov Airport	Dolný Hričov	Dolný Hričov	SK	49.23329	18.61339	310	Europe/Bratislava	1
 IMK	VNST	Simikot Airport	Simikot	Simikot	NP	29.97110	81.81890	2818	Asia/Kathmandu	1
-IMQ	OITU	Maku National Airport	Shut	Showt	IR	39.19129	44.92851	955	Asia/Tehran	1
+IMQ	OITU	Maku National Airport	Шоут	Showt	IR	39.19129	44.92851	955	Asia/Tehran	1
 INA	UUYI	Inta Airport	Инта	Inta	RU	66.05557	60.11088	56	Europe/Moscow	1
 INB	MZSV	Independence Airport	Independence	Independence	BZ	16.53456	-88.44161	5	America/Guatemala	1
 INK	KINK	Winkler County Airport	Wink	Wink	US	31.77960	-103.20100	860	America/Chicago	1
@@ -3948,7 +3948,7 @@ IRA	AGGK	Ngorangora Airport	Kirakira	Kirakira	SB	-10.44970	161.89799	16	Pacific/
 IRC	PACR	Circle City (New) Airport	Circle	Circle	US	65.82767	-144.07620	186	America/Anchorage	1
 IRD	VGIS	Ishurdi Airport	Ishurdi	Ishurdi	BD	24.15250	89.04940	13	Asia/Dhaka	1
 IRI	HTIR	Iringa Airport	Nduli	Nduli	TZ	-7.66863	35.75210	1425	Africa/Dar_es_Salaam	1
-IRZ	SWTP	Tapuruquara Airport	Santa Isabel Rio Negro	Santa Isabel do Rio Negro	BR	-0.37860	-64.99256	42	America/Manaus	1
+IRZ	SWTP	Tapuruquara Airport	Санта-Изабел-ду-Риу-Негру	Santa Isabel do Rio Negro	BR	-0.37860	-64.99256	42	America/Manaus	1
 ISC	EGHE	St. Mary's Airport	St. Mary's, Isles of Scilly	St. Mary's, Isles of Scilly	GB	49.91338	-6.29189	35	Europe/London	1
 ISM	KISM	Kissimmee Gateway Airport	Орландо	Orlando	US	28.28980	-81.43710	24	America/New_York	1
 ISO	KISO	Kinston Regional Jetport At Stallings Field	Кинстон	Kinston	US	35.33140	-77.60880	28	America/New_York	1
@@ -3958,7 +3958,7 @@ IVD	WALK	Nusantara International Airport	Нусантара	Nusantara	ID	-1.1605
 IVR	YIVL	Inverell Airport	Inverell	Inverell	AU	-29.88830	151.14400	812	Australia/Sydney	1
 IWD	KIWD	Gogebic Iron County Airport	Ironwood	Ironwood	US	46.52530	-90.13158	374	America/Chicago	1
 IWO	RJAW	Ioto (Iwo Jima) Airbase	Ogasawara	Ogasawara	JP	24.78415	141.32261	117	Asia/Tokyo	1
-IXH	VEKR	Kailashahar Airport	Kailāshahar	Kailashahar	IN	24.30866	92.00768	24	Asia/Kolkata	1
+IXH	VEKR	Kailashahar Airport	Кайлашахар	Kailashahar	IN	24.30866	92.00768	24	Asia/Kolkata	1
 IXV	VEAN	Along Airport			IN	28.17530	94.80200	274	Asia/Kolkata	1
 IXW	VEJS	Sonari Airport	Джамшедпур	Jamshedpur	IN	22.81371	86.16898	144	Asia/Kolkata	1
 IXX	VOBR	Bidar Airport / Bidar Air Force Station	Бидар	Bidar	IN	17.90810	77.48710	663	Asia/Kolkata	1
@@ -3971,7 +3971,7 @@ JAM	BG-JAM	Bezmer Air Base	Bezmer	Bezmer	BG	42.45490	26.35220	155	Europe/Sofia	1
 JBB	WARE	Notohadinegoro Airport	Джембер	Jember	ID	-8.24249	113.69348	85	Asia/Jakarta	1
 JBK	ZWQT	Qitai Jiangbulake Airport	Qitai	Qitai	CN	44.16609	89.55014	0	Asia/Shanghai	1
 JCK	YJLC	Julia Creek Airport			AU	-20.66830	141.72301	123	Australia/Brisbane	1
-JCR	SBEK	Jacareacanga Airport	Jacareacanga	Jacareacanga	BR	-6.23316	-57.77690	89	America/Santarem	1
+JCR	SBEK	Jacareacanga Airport	Жакареаканга	Jacareacanga	BR	-6.23316	-57.77690	89	America/Santarem	1
 JCT	KJCT	Kimble County Airport	Junction	Junction	US	30.51130	-99.76350	533	America/Chicago	1
 JDE	CN-0253	Jiande Qiandaohu General Airport	Hangzhou	Hangzhou	CN	29.36090	119.18083	75	Asia/Shanghai	1
 JDG	RKPD	Jeongseok Airport	Jeju Island	Jeju Island	KR	33.39960	126.71200	356	Asia/Seoul	1
@@ -4077,7 +4077,7 @@ KMX	OEKM	King Khalid Air Base	Хамис-Мушаит	Khamis Mushait	SA	18.29730
 KNA	SCVM	Viña del Mar Airport	Viña del Mar	Viña del Mar	CL	-32.94960	-71.47860	140	America/Santiago	1
 KNF	EGYM	RAF Marham	Кингслинн	King's Lynn, Norfolk	GB	52.64840	0.55069	22	Europe/London	1
 KNK	PFKK	Kokhanok Airport	Kokhanok	Kokhanok	US	59.43325	-154.80217	35	America/Anchorage	1
-KNR	OIBJ	Jam Airport	Jam	Jam	IR	27.82050	52.35220	662	Asia/Tehran	1
+KNR	OIBJ	Jam Airport	Джем	Jam	IR	27.82050	52.35220	662	Asia/Tehran	1
 KNW	PANW	New Stuyahok Airport	New Stuyahok	New Stuyahok	US	59.45184	-157.37383	110	America/Anchorage	1
 KOC	NWWK	Koumac Airport	Koumac	Koumac	NC	-20.54632	164.25565	12	Pacific/Noumea	1
 KOT	PFKO	Kotlik Airport	Kotlik	Kotlik	US	63.03060	-163.53301	4	America/Anchorage	1
@@ -4292,7 +4292,7 @@ MIV	KMIV	Millville Municipal Airport	Миллвилл	Millville	US	39.36780	-75.
 MJC	DIMN	Man Airport			CI	7.27207	-7.58736	331	Africa/Abidjan	1
 MJD	OPMJ	Moenjodaro Airport	Moenjodaro	Moenjodaro	PK	27.33520	68.14310	46	Asia/Karachi	1
 MJE	MH-MJE	Majkin Airport	Majkin	Majkin	MH	8.16336	168.17386	7	Pacific/Kwajalein	1
-MJL	FOGM	Mouilla Ville Airport	Mouila	Mouila	GA	-1.84514	11.05670	89	Africa/Libreville	1
+MJL	FOGM	Mouilla Ville Airport	Муила	Mouila	GA	-1.84514	11.05670	89	Africa/Libreville	1
 MJY	RU-0470	Motygino Airport	Motygino	Motygino	RU	58.18092	94.74527	163	Asia/Krasnoyarsk	1
 MKC	KMKC	Charles B. Wheeler Downtown Airport	Канзас-Сити	Kansas City	US	39.12320	-94.59280	231	America/Chicago	1
 MLC	KMLC	Mc Alester Regional Airport	Mc Alester	Mc Alester	US	34.88240	-95.78350	234	America/Chicago	1
@@ -4339,7 +4339,7 @@ MSA	CZMD	Muskrat Dam Airport	Muskrat Dam	Muskrat Dam	CA	53.44140	-91.76280	277	A
 MSH	OOMA	RAFO Masirah	Maşīrah	Masirah	OM	20.67540	58.89050	19	Asia/Muscat	1
 MSW	HHMS	Massawa International Airport	Массауа	Massawa	ER	15.67000	39.37010	59	Africa/Asmara	1
 MTC	KMTC	Selfridge Air National Guard Base Airport	Маунт Клеменс	Mount Clemens	US	42.61346	-82.83692	176	America/Detroit	1
-MTF	HAMT	Mizan Teferi Airport	Mizan Teferi	Mizan Teferi	ET	6.95710	35.55470	1339	Africa/Addis_Ababa	1
+MTF	HAMT	Mizan Teferi Airport	Мизан-Тэфэри	Mizan Teferi	ET	6.95710	35.55470	1339	Africa/Addis_Ababa	1
 MTH	KMTH	Florida Keys Marathon International Airport	Marathon	Marathon	US	24.72601	-81.05138	1	America/New_York	1
 MTN	KMTN	Martin State Airport	Балтимор	Baltimore	US	39.32570	-76.41380	6	America/New_York	1
 MTP	KMTP	Montauk Airport	Montauk	Montauk	US	41.07650	-71.92080	1	America/New_York	1
@@ -4378,7 +4378,7 @@ NAU	NTGN	Napuka Island Airport	Napuka Island	Napuka Island	PF	-14.17740	-141.266
 NBG	KNBG	New Orleans NAS JRB/Alvin Callender Field	Новый Орлеан	New Orleans	US	29.82530	-90.03500	0	America/Chicago	1
 NBN	FGAN	Annobón Airport	San Antonio de Palé	San Antonio de Palé	GQ	-1.40861	5.62416	24	Africa/Sao_Tome	1
 NBW	MUGM	Leeward Point Field	Guantanamo Bay Naval Station	Guantanamo Bay Naval Station	CU	19.90650	-75.20710	17	America/Havana	1
-NBX	WABI	Douw Aturure Airport	Nabire	Nabire	ID	-3.39797	135.39307	6	Asia/Jayapura	1
+NBX	WABI	Douw Aturure Airport	Набире	Nabire	ID	-3.39797	135.39307	6	Asia/Jayapura	1
 NCN	PFCB	Chenega Bay Airport	Chenega	Chenega	US	60.07760	-147.99468	21	America/Anchorage	1
 NCO	KOQU	Quonset State Airport	Норт-Кингстаун	North Kingstown	US	41.59710	-71.41210	5	America/New_York	1
 NCS	FANC	Newcastle Airport	Ньюкасл	Newcastle	ZA	-27.77060	29.97690	1241	Africa/Johannesburg	1
@@ -4517,7 +4517,7 @@ OWD	KOWD	Norwood Memorial Airport	Норвуд	Norwood	US	42.19050	-71.17290	14	
 OXF	EGTK	London Oxford Airport	Kidlington, Oxfordshire	Kidlington, Oxfordshire	GB	51.83690	-1.32000	82	Europe/London	1
 OXR	KOXR	Oxnard Airport	Окснард	Oxnard	US	34.20080	-119.20700	13	America/Los_Angeles	1
 OYA	SATG	Goya Airport	Гойя	Goya	AR	-29.10580	-59.21890	39	America/Argentina/Cordoba	1
-OYK	SBOI	Oiapoque Airport	Oiapoque	Oiapoque	BR	3.85412	-51.79706	16	America/Belem	1
+OYK	SBOI	Oiapoque Airport	Ояпоки	Oiapoque	BR	3.85412	-51.79706	16	America/Belem	1
 OYO	SAZH	Tres Arroyos Airport	Трес Арройос	Tres Arroyos	AR	-38.38690	-60.32970	121	America/Argentina/Buenos_Aires	1
 OYP	SOOG	Saint-Georges-de-l'Oyapock Airport	Saint-Georges-de-l'Oyapock	Saint-Georges-de-l'Oyapock	GF	3.89760	-51.80410	14	America/Belem	1
 OZH	UKDE	Zaporizhzhia International Airport	Zaporizhia	Zaporizhia	UA	47.86696	35.31472	113	Europe/Kyiv	1
@@ -4567,7 +4567,7 @@ PMD	KPMD	Palmdale Regional Airport / USAF Plant 42 Airport	Палмдейл	Palm
 PMK	YPAM	Palm Island Airport			AU	-18.75530	146.58099	8	Australia/Brisbane	1
 PMS	OSPR	Palmyra Airport	Пальмира	Tadmur	SY	34.55740	38.31690	402	Asia/Damascus	1
 PMZ	MRPM	Palmar Sur Airport	Palmar Sur	Palmar Sur	CR	8.95103	-83.46860	14	America/Costa_Rica	1
-PNB	SBPN	Porto Nacional Airport	Porto Nacional	Porto Nacional	BR	-10.71940	-48.39970	265	America/Araguaina	1
+PNB	SBPN	Porto Nacional Airport	Порту-Насиунал	Porto Nacional	BR	-10.71940	-48.39970	265	America/Araguaina	1
 PNC	KPNC	Ponca City Regional Airport	Понка Сити	Ponca City	US	36.73200	-97.09980	307	America/Chicago	1
 PND	MZPG	Punta Gorda Airport	Punta Gorda	Punta Gorda	BZ	16.10240	-88.80830	2	America/Guatemala	1
 PNE	KPNE	Northeast Philadelphia Airport	Филадельфия	Philadelphia	US	40.08241	-75.01061	36	America/New_York	1
@@ -4610,7 +4610,7 @@ PXH	YPMH	Prominent Hill Airport	Mount Eba	Mount Eba	AU	-29.71600	135.52440	227	A
 PYH	SVPA	Cacique Aramare Airport	Пуэрто-Аякучо	Puerto Ayacucho	VE	5.61999	-67.60610	74	America/Caracas	1
 PYR	LGAD	Andravida Air Base	Andravida	Andravida	GR	37.92070	21.29260	16	Europe/Athens	1
 PYT	SNZR	Pedro Rabelo de Souza Airport	Паракату	Paracatu	BR	-17.24260	-46.88310	719	America/Sao_Paulo	1
-PZA	SKPZ	Paz de Ariporo Airport	Paz de Ariporo	Paz de Ariporo	CO	5.87615	-71.88667	274	America/Bogota	1
+PZA	SKPZ	Paz de Ariporo Airport	Пас-де-Арипоро	Paz de Ariporo	CO	5.87615	-71.88667	274	America/Bogota	1
 PZS	SCTC	Maquehue Airport	Темуко	Temuco	CL	-38.76680	-72.63710	92	America/Santiago	1
 PZY	LZPP	Piešťany Airport	Piešťany	Piešťany	SK	48.62520	17.82840	166	Europe/Bratislava	1
 QCY	EGXC	RAF Coningsby	Линкольн	Lincoln, Lincolnshire	GB	53.09300	-0.16601	7	Europe/London	1
@@ -4778,7 +4778,7 @@ SPM	ETAD	Spangdahlem Air Base	Трир	Trier	DE	49.97651	6.69841	364	Europe/Berl
 SQO	ESUD	Storuman Airport	Storuman	Storuman	SE	64.96090	17.69660	278	Europe/Stockholm	1
 SQQ	EYSA	Šiauliai International Airport	Šiauliai	Šiauliai	LT	55.89390	23.39500	135	Europe/Vilnius	1
 SQW	EKSV	Skive Airport	Скиве	Skive	DK	56.55020	9.17298	22	Europe/Copenhagen	1
-SRA	SSZR	Luis Alberto Lehr Airport	Santa Rosa	Santa Rosa	BR	-27.90658	-54.52063	309	America/Sao_Paulo	1
+SRA	SSZR	Luis Alberto Lehr Airport	Санта-Роза	Santa Rosa	BR	-27.90658	-54.52063	309	America/Sao_Paulo	1
 SRL	SRL	Palo Verde Airport	Mulegé	Mulegé	MX	27.09270	-112.09850	38	America/Hermosillo	1
 SRV	SRV	Stony River 2 Airport	Stony River	Stony River	US	61.78970	-156.58900	70	America/Anchorage	1
 SSC	KSSC	Shaw Air Force Base	Самтер	Sumter	US	33.97270	-80.47060	73	America/New_York	1
@@ -4888,7 +4888,7 @@ TJL	SBTG	Plínio Alarcom Airport	Três Lagoas	Três Lagoas	BR	-20.75264	-51.6820
 TJQ	WIKT	H A S Hanandjoeddin International Airport	Танджунгпандан	Tanjung Pandan	ID	-2.74411	107.75454	49	Asia/Jakarta	1
 TJS	WAGD	Tanjung Harapan Airport	Tanjung Selor-Borneo Island	Tanjung Selor-Borneo Island	ID	2.83814	117.37458	6	Asia/Makassar	1
 TKA	PATK	Talkeetna Airport	Talkeetna	Talkeetna	US	62.32050	-150.09399	109	America/Anchorage	1
-TKC	FKKC	Tiko Airport	Tiko	Tiko	CM	4.08919	9.36053	46	Africa/Douala	1
+TKC	FKKC	Tiko Airport	Тико	Tiko	CM	4.08919	9.36053	46	Africa/Douala	1
 TKH	VTPI	Takhli Royal Thai Air Force Base	Takhli	Takhli	TH	15.27730	100.29600	32	Asia/Bangkok	1
 TKJ	PFTO	Tok Junction Airport	Tok	Tok	US	63.32950	-142.95399	499	America/Anchorage	1
 TKM	RU-0056	Taksimo Airport	Taksimo	Taksimo	RU	56.36167	114.93000	498	Asia/Irkutsk	1
@@ -4969,7 +4969,7 @@ ULZ	ZMDN	Donoi Airport	Uliastai	Uliastai	MN	47.70930	96.52580	1767	Asia/Hovd	1
 UMB	ZM-0045	Kalumbila Airport	Kalumbila	Kalumbila	ZM	-12.25358	25.44432	1327	Africa/Lusaka	1
 UMS	UEMU	Ust-Maya Airport	Ust-Maya	Ust-Maya	RU	60.35744	134.43731	170	Asia/Yakutsk	1
 UMU	SSUM	Orlando de Carvalho Airport	Умуарама	Umuarama	BR	-23.79870	-53.31380	473	America/Sao_Paulo	1
-UNA	SBTC	Una-Comandatuba Airport	Una	Una	BR	-15.35436	-38.99873	7	America/Bahia	1
+UNA	SBTC	Una-Comandatuba Airport	Уна	Una	BR	-15.35436	-38.99873	7	America/Bahia	1
 UND	OAUZ	Kunduz Airport	Кундуз	Kunduz	AF	36.66510	68.91080	444	Asia/Kabul	1
 UNG	AYKI	Kiunga Airport	Kiunga	Kiunga	PG	-6.12571	141.28200	26	Pacific/Port_Moresby	1
 UOL	WAFY	Buol - Pogogul Airport	Buol	Buol	ID	1.10232	121.41336	14	Asia/Makassar	1
@@ -4999,7 +4999,7 @@ VBG	KVBG	Vandenberg Space Force Base	Ломпок	Lompoc	US	34.73730	-120.58400	
 VBV	NFVB	Vanua Balavu Airport	Vanua Balavu	Vanua Balavu	FJ	-17.26900	-178.97600	23	Pacific/Fiji	1
 VCL	VVCA	Chu Lai Airport	Tam Nghĩa	Tam Nghĩa	VN	15.40330	108.70600	3	Asia/Ho_Chi_Minh	1
 VDP	SVVP	Valle de La Pascua Airport			VE	9.22203	-65.99358	124	America/Caracas	1
-VDR	SAOD	Villa Dolores Airport	Villa Dolores	Villa Dolores	AR	-31.94520	-65.14630	562	America/Argentina/Cordoba	1
+VDR	SAOD	Villa Dolores Airport	Вилья-Долорес	Villa Dolores	AR	-31.94520	-65.14630	562	America/Argentina/Cordoba	1
 VEE	PAVE	Venetie Airport	Venetie	Venetie	US	67.00870	-146.36600	174	America/Anchorage	1
 VEY	BIVM	Vestmannaeyjar Airport	Vestmannaeyjar	Vestmannaeyjar	IS	63.42430	-20.27890	99	Atlantic/Reykjavik	1
 VGD	ULWW	Vologda Airport	Вологда	Vologda	RU	59.28250	39.94440	117	Europe/Moscow	1
@@ -5016,7 +5016,7 @@ VJB	FQXA	Xai-Xai Chongoene Airport	Шаи-Шаи	Xai-Xai	MZ	-24.89291	33.75302	8
 VKV	ULAH	Vaskovo Airport	Arkhangelsk	Arkhangelsk	RU	64.44170	40.42170	24	Europe/Moscow	1
 VLG	SAZV	Villa Gesell Airport	Вилья-Хесель	Villa Gesell	AR	-37.23540	-57.02920	9	America/Argentina/Buenos_Aires	1
 VLM	SLVM	Teniente Coronel Rafael Pabón Airport	Вилья-Монтес	Villamontes	BO	-21.25520	-63.40560	397	America/La_Paz	1
-VLR	SCLL	Vallenar Airport	Vallenar	Vallenar	CL	-28.59640	-70.75600	525	America/Santiago	1
+VLR	SCLL	Vallenar Airport	Вальенар	Vallenar	CL	-28.59640	-70.75600	525	America/Santiago	1
 VLS	NVSV	Valesdir Airport	Epi Island	Epi Island	VU	-16.79610	168.17700	3	Pacific/Efate	1
 VLU	ULOL	Velikiye Luki Airport	Великие Луки	Velikiye Luki	RU	56.38107	30.60785	99	Europe/Moscow	1
 VLY	EGOV	Anglesey Airport	Angelsey	Angelsey	GB	53.24810	-4.53534	11	Europe/London	1
@@ -5029,7 +5029,7 @@ VOH	FMNV	Vohemar Airport	Vohemar	Vohemar	MG	-13.37580	50.00280	5	Indian/Antanana
 VOK	KVOK	Volk Field	Camp Douglas	Camp Douglas	US	43.93900	-90.25340	277	America/Chicago	1
 VPZ	KVPZ	Porter County Municipal Airport	Вальпараисо	Valparaiso	US	41.45400	-87.00710	234	America/Chicago	1
 VQQ	KVQQ	Cecil Airport	Джэксонвилл	Jacksonville	US	30.21870	-81.87670	24	America/New_York	1
-VRE	FAVR	Vredendal Airport	Vredendal	Vredendal	ZA	-31.64100	18.54480	100	Africa/Johannesburg	1
+VRE	FAVR	Vredendal Airport	Фридендал	Vredendal	ZA	-31.64100	18.54480	100	Africa/Johannesburg	1
 VRK	EFVR	Varkaus Airport	Варкаус	Varkaus / Joroinen	FI	62.17110	27.86860	87	Europe/Helsinki	1
 VRO	MUKW	Kawama Airport	Santa Marta	Santa Marta	CU	23.12400	-81.30160	4	America/Havana	1
 VRU	FAVB	Vryburg Airport	Фрейбурга	Vryburg	ZA	-26.98240	24.72880	1194	Africa/Johannesburg	1
@@ -5126,7 +5126,7 @@ YBE	CYBE	Uranium City Airport	Uranium City	Uranium City	CA	59.56140	-108.48100	3
 YBI	CCE4	Black Tickle Airport	Black Tickle	Black Tickle	CA	53.46984	-55.78750	17	America/St_Johns	1
 YBT	CYBT	Brochet Airport	Brochet	Brochet	CA	57.88940	-101.67900	346	America/Regina	1
 YBV	CYBV	Berens River Airport	Berens River	Berens River	CA	52.35890	-97.01830	221	America/Winnipeg	1
-YCC	CYCC	Cornwall Regional Airport	Cornwall	Cornwall	CA	45.09264	-74.56772	53	America/Toronto	1
+YCC	CYCC	Cornwall Regional Airport	Корнуолл	Cornwall	CA	45.09264	-74.56772	53	America/Toronto	1
 YCE	CYCE	Centralia / James T. Field Memorial Aerodrome	Huron Park	Huron Park	CA	43.28560	-81.50830	251	America/Toronto	1
 YCH	CYCH	Miramichi Airport	Мирамиши	Miramichi	CA	47.00780	-65.44920	32	America/Moncton	1
 YCK	CYVL	Tommy Kochon Airport	Colville Lake	Colville Lake	CA	67.02015	-126.12836	265	America/Edmonton	1

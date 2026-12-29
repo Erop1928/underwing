@@ -49,6 +49,7 @@ private class ArLine(val type: ShapeType, val v: FloatArray)
 private class ArScene(val origin: Enu, val items: List<ArItem>, val lines: List<ArLine>, val horizon: FloatArray)
 
 private class Hit(val rect: RectF, val place: Place)
+private class Dot(val x: Float, val y: Float, val box: RectF, val place: Place, val sub: String)
 private class Target(val km: Double, val where: String)
 
 private const val REACH = 330e3
@@ -67,7 +68,8 @@ private suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = w
             Kind.LANDMARK, Kind.AIRPORT -> .6
             else -> .36
         }
-        val rank = p.score - km * fade
+        val nature = p.kind == Kind.PEAK || p.kind == Kind.VOLCANO || p.kind == Kind.LAKE || p.kind == Kind.ISLAND
+        val rank = p.score - km * fade + if (nature) 20 else 0
         val h = max(0, p.elevation).toDouble()
         if (rank < 8 || km * 1000 > horizon(f.alt, h)) continue
         enu.to(p.lat, p.lon, h, v)
@@ -286,6 +288,7 @@ private class ArPainter(private val dp: Float) {
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val placed = ArrayList<RectF>()
     private val names = HashSet<String>()
+    private val dots = ArrayList<Dot>()
     private val me = FloatArray(3)
     private val out = FloatArray(3)
 
@@ -335,10 +338,11 @@ private class ArPainter(private val dp: Float) {
 
         placed.clear()
         names.clear()
+        dots.clear()
         var best: ArItem? = null
         var bestD = 70 * dp
         for (it in s.items) {
-            if (placed.size >= 22) break
+            if (placed.size >= 14) break
             view(it.e, it.n, it.u)
             if (out[2] < 200f) continue
             val x = w / 2 + f * out[0] / out[2]
@@ -346,6 +350,8 @@ private class ArPainter(private val dp: Float) {
             if (x < 0 || x > w || y < 0 || y > h) continue
             val p = it.place
             if (p.kind != Kind.CITY && p.name in names) continue
+            // One label per spot: a crowd of suburbs would hide the ground.
+            if (dots.any { d -> hypot(d.x - x, d.y - y) < 34 * dp }) continue
             val summit = p.kind == Kind.PEAK || p.kind == Kind.VOLCANO
             val sub = "${it.km.roundToInt()} км" + if (summit) " · ${p.elevation} м" else ""
             val tw = max(text.measureText(p.name), small.measureText(sub)) + 18 * dp
@@ -360,20 +366,25 @@ private class ArPainter(private val dp: Float) {
             if (r == null) continue
             placed += r
             names += p.name
-            val color = kindColor(p.kind)
-            line.color = color
-            line.strokeWidth = 1.2f * dp
-            c.drawLine(x, y, x.coerceIn(r.left + 8 * dp, r.right - 8 * dp), r.bottom, line)
-            box.color = color
-            c.drawCircle(x, y, 4 * dp, box)
-            box.color = 0xD00B1220.toInt()
-            c.drawRoundRect(r, 8 * dp, 8 * dp, box)
-            c.drawText(p.name, r.left + 9 * dp, r.top + 16 * dp, text)
-            small.color = color
-            c.drawText(sub, r.left + 9 * dp, r.top + 30 * dp, small)
+            dots += Dot(x, y, r, p, sub)
             hits += Hit(r, p)
             val d = hypot(x - w / 2, y - h / 2)
             if (d < bestD) { bestD = d; best = it }
+        }
+        // Leader lines go under all the plates.
+        line.strokeWidth = 1.2f * dp
+        for (d in dots) {
+            line.color = kindColor(d.place.kind)
+            box.color = line.color
+            c.drawLine(d.x, d.y, d.x.coerceIn(d.box.left + 8 * dp, d.box.right - 8 * dp), d.box.bottom, line)
+            c.drawCircle(d.x, d.y, 4 * dp, box)
+        }
+        for (d in dots) {
+            box.color = 0xE60B1220.toInt()
+            c.drawRoundRect(d.box, 8 * dp, 8 * dp, box)
+            c.drawText(d.place.name, d.box.left + 9 * dp, d.box.top + 16 * dp, text)
+            small.color = kindColor(d.place.kind)
+            c.drawText(d.sub, d.box.left + 9 * dp, d.box.top + 30 * dp, small)
         }
         line.color = -1
         line.strokeWidth = 1.5f * dp

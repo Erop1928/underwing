@@ -81,42 +81,32 @@ def isolation(pts):
     return out
 
 
-def russian_titles(titles):
-    """English Wikipedia title -> Russian one, cached in raw/langlinks.json."""
-    import json, time, urllib.request
-    path = os.path.join(RAW, "langlinks.json")
-    known = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    todo = sorted(t for t in set(titles) if t not in known and "|" not in t and "#" not in t)
-    log("langlinks to ask", len(todo))
-    for n in range(0, len(todo), 50):
-        part = todo[n:n + 50]; found = {}; cont = {}
-        while True:
-            q = urllib.parse.urlencode({"action": "query", "prop": "langlinks", "lllang": "ru", "lllimit": 500, "redirects": 1, "maxlag": 5,
-                                        "format": "json", "formatversion": 2, "titles": "|".join(part), **cont})
-            req = urllib.request.Request("https://en.wikipedia.org/w/api.php", q.encode(), {"User-Agent": "OfflineMapBuilder/0.1"})
-            for attempt in range(8):
-                try:
-                    j = json.load(urllib.request.urlopen(req, timeout=60))
-                    if "query" in j:
-                        break
-                except Exception as e:
-                    log("retry", e)
-                time.sleep(5 * (attempt + 1))
-            else:
-                raise SystemExit("Wikipedia does not answer; run again to go on from here")
-            alias = {a["from"]: a["to"] for k in ("normalized", "redirects") for a in j["query"].get(k, [])}
-            for pg in j["query"].get("pages", []):
-                for l in pg.get("langlinks", []):
-                    found[pg["title"]] = l["title"]
-            if "continue" not in j:
-                break
-            cont = j["continue"]
-        for t in part:
-            x = alias.get(t, t); x = alias.get(x, x); known[t] = found.get(x, "")
-        if n % 5000 == 0 or n + 50 >= len(todo):
-            json.dump(known, open(path, "w", encoding="utf-8"), ensure_ascii=False); log("langlinks", n)
-        time.sleep(.15)
-    return known
+def russian_wiki(links):
+    """From the ruwiki dumps: links ("en:Title" / "ru:Title") -> (Russian title, number of languages)."""
+    import gzip
+    want = set(links); langs = np.zeros(20_000_000, np.uint16); by_id = {}; out = {}
+    unq = lambda b: re.sub(rb"\\(.)", rb"\1", b).decode("utf-8", "replace").replace("_", " ")
+    row = re.compile(rb"^\((\d+),'([^']*)','((?:[^'\\]|\\.)*)'\)")
+    with gzip.open(os.path.join(RAW, "ruwiki-latest-langlinks.sql.gz")) as f:
+        for ln in f:
+            m = row.match(ln)
+            if m:
+                i = int(m[1]); langs[i] += 1
+                if m[2] == b"en":
+                    t = "en:" + unq(m[3])
+                    if t in want:
+                        by_id[i] = t
+    row = re.compile(rb"^\((\d+),0,'((?:[^'\\]|\\.)*)',")
+    with gzip.open(os.path.join(RAW, "ruwiki-latest-page.sql.gz")) as f:
+        for ln in f:
+            m = row.match(ln)
+            if m:
+                i = int(m[1]); t = unq(m[2]); n = int(langs[i]) + 1
+                if i in by_id:
+                    out[by_id[i]] = (t, n)
+                if "ru:" + t in want:
+                    out["ru:" + t] = (t, n)
+    return out
 
 
 def ne(name):
@@ -141,6 +131,14 @@ def main():
 
     log("alternate names"); ru, en, wiki, fame = read_alternates()
     log(len(ru), "ru", len(wiki), "wiki")
+
+    titles = russian_wiki(wiki.values())
+    log("matched Russian articles", len(titles))
+    for gid, w in wiki.items():
+        if w in titles:
+            t, n = titles[w]; wiki[gid] = "ru:" + t; fame[gid] = max(fame.get(gid, 0), int(.6 * n))
+            if gid not in ru:
+                ru[gid] = re.sub(r"\s*\(.*?\)$", "", t).split(",")[0]
 
     cities, peaks, tzc = [], [], []
     for c in lines("allCountries.zip", "allCountries.txt"):
@@ -169,7 +167,7 @@ def main():
         elif fc == "H" and code in ("BAY", "GULF", "STRT", "SD", "FJD") and f >= 3:
             add(lat, lon, SEA, 50 + 1.8 * f, 0, 0, name, alt, w)
         elif code in LANDMARKS and (f >= 6 or (f >= 3 and w.startswith("ru:"))):
-            add(lat, lon, LANDMARK, 45 + 1.5 * f, elev, 0, name, alt, w)
+            add(lat, lon, LANDMARK, min(175, 45 + 1.5 * f), elev, 0, name, alt, w)
     log("raw cities", len(cities), "peaks", len(peaks))
 
     # Thin settlements out by local density: every empty area still keeps its villages.
@@ -271,16 +269,10 @@ def main():
             fh.write("\t".join(x.replace("\t", " ") for x in r) + "\n")
     log(len(rows), "airports")
 
-    log("wiki candidates"); titles = russian_titles([p[8][3:] for p in points if p[8].startswith("en:") and p[3] >= (100 if p[2] == CITY else 60)])
     big = [g for a, g in ne("ne_10m_land") for g in getattr(g, "geoms", [g]) if g.area > 1.5]  # islands from ~15000 km2
     big_tree = shapely.STRtree(big)
     for i, p in enumerate(points):
         p = list(p)
-        t = titles.get(p[8][3:], "") if p[8].startswith("en:") else ""
-        if t:
-            p[8] = "ru:" + t
-            if not re.search("[а-яё]", p[6].lower()):
-                p[7] = p[7] or p[6]; p[6] = re.sub(r"\s*\(.*?\)$", "", t).split(",")[0]
         if p[2] == ISLAND and any(big[j].area < 200 for j in big_tree.query(shapely.Point(p[1], p[0]), predicate="within")) and p[3] > 85:
             p[2] = REGION
         points[i] = tuple(p)

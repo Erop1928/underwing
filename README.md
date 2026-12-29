@@ -26,7 +26,7 @@ Android-приложение для тех, кто смотрит в иллюм�
 
 JDK 17, Android SDK 36: `./gradlew :app:assembleRelease`. Ключ подписи описывается в `keystore.properties` (не в репозитории).
 
-База уже собрана и лежит в `app/src/main/assets`. Чтобы пересобрать, скачайте в `tools/raw` файлы `allCountries.zip` и `alternateNamesV2.zip` (GeoNames), `airports.csv` (OurAirports) и слои Natural Earth 10m, которые перечислены в `tools/build_data.py`, затем:
+База уже собрана и лежит в `app/src/main/assets`. Чтобы пересобрать, скачайте в `tools/raw` файлы `allCountries.zip` и `alternateNamesV2.zip` (GeoNames), `airports.csv` (OurAirports), `ruwiki-latest-langlinks.sql.gz` и `ruwiki-latest-page.sql.gz` (dumps.wikimedia.org) и слои Natural Earth 10m, которые перечислены в `tools/build_data.py`, затем:
 
     pip install numpy scipy shapely pyshp
     python tools/build_data.py
