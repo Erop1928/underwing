@@ -139,18 +139,21 @@ class Airports(context: Context) {
     private val byIata = all.associateBy { it.iata }
     operator fun get(iata: String) = byIata[iata]
 
+    private class Keys(val a: Airport) {
+        val iata = a.iata.lowercase(); val icao = a.icao.lowercase(); val name = a.name.lowercase()
+        val city = a.city.lowercase().replace('ё', 'е'); val cityEn = a.cityEn.lowercase()
+    }
+    private val keys by lazy { all.map { Keys(it) } }
+
     fun search(text: String): List<Airport> {
         val q = text.trim().lowercase().replace('ё', 'е')
         if (q.isEmpty()) return emptyList()
-        fun rank(a: Airport): Int {
-            val city = a.city.lowercase().replace('ё', 'е')
-            return when {
-                a.iata.lowercase() == q || a.icao.lowercase() == q -> 0
-                city.startsWith(q) || a.cityEn.lowercase().startsWith(q) -> 1
-                a.name.lowercase().contains(q) || city.contains(q) -> 2
-                else -> 9
-            }
+        fun rank(k: Keys) = when {
+            k.iata == q || k.icao == q -> 0
+            k.city.startsWith(q) || k.cityEn.startsWith(q) -> 1
+            k.name.contains(q) || k.city.contains(q) -> 2
+            else -> 9
         }
-        return all.map { it to rank(it) }.filter { it.second < 9 }.sortedBy { it.second * 10 - it.first.size * 3 }.take(30).map { it.first }
+        return keys.map { it.a to rank(it) }.filter { it.second < 9 }.sortedBy { it.second * 10 - it.first.size * 3 }.take(30).map { it.first }
     }
 }

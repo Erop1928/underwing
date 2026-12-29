@@ -248,7 +248,7 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
             if (t != null || p != null) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
                 Text(p?.place?.name ?: t!!.where, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 val km = p?.km ?: t!!.km
-                Text(listOfNotNull(p?.place?.kind?.title, if (p != null) t?.where else null, "${km.roundToInt()} км").joinToString(" · "), color = Dim, fontSize = 14.sp)
+                Text(listOfNotNull(p?.place?.kind?.title, "${km.roundToInt()} км").joinToString(" · "), color = Dim, fontSize = 14.sp)
             }
         }
         if (!attitude.available) Panel(Modifier.align(Alignment.Center).padding(24.dp)) {

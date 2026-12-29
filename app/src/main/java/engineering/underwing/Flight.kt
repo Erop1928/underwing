@@ -110,9 +110,20 @@ class FlightService : Service() {
             }
             if (l.hasAltitude()) prevAlt = Location(l)
             val msl = if (Build.VERSION.SDK_INT >= 34 && l.hasMslAltitude()) l.mslAltitudeMeters else l.altitude - (geoid ?: 0.0)
-            push(Fix(LatLon(l.latitude, l.longitude), l.altitude, msl, l.speed.toDouble(),
-                if (l.hasBearing() && l.speed > 3) l.bearing.toDouble() else Flight.state.value.fix?.track,
-                climb, l.time, l.accuracy, SystemClock.elapsedRealtime()))
+            // Not every receiver reports speed and course; then they come from the previous fix.
+            val pos = LatLon(l.latitude, l.longitude); val last = Flight.state.value.fix
+            val moved = last?.let { distance(it.pos, pos) } ?: 0.0
+            val gap = last?.let { (l.time - it.time) / 1000.0 } ?: 0.0
+            val speed = if (l.hasSpeed()) l.speed.toDouble() else if (gap in 0.5..30.0) moved / gap else last?.speed ?: 0.0
+            val byMotion = if (last != null && speed > 10 && moved > 30 && gap < 30) bearing(last.pos, pos) else null
+            val told = if (l.hasBearing() && speed > 3) l.bearing.toDouble() else null
+            val track = when {
+                // Trust the receiver unless it plainly contradicts the movement.
+                told != null && (byMotion == null || abs(wrap180(told - byMotion)) < 20) -> told
+                byMotion != null -> byMotion
+                else -> last?.track
+            }
+            push(Fix(pos, l.altitude, msl, speed, track, climb, l.time, l.accuracy, SystemClock.elapsedRealtime()))
         }
         @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {}
         override fun onProviderEnabled(p: String) {}
