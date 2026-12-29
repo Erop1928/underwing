@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 import kotlin.math.*
@@ -321,9 +323,11 @@ private fun Picked(label: String, a: Airport, onChange: () -> Unit) = Panel(Modi
 
 @Composable
 private fun AirportSearch(label: String, onPick: (Airport) -> Unit) {
-    val airports = LocalContext.current.app.airports
+    val app = LocalContext.current.app
     var q by remember(label) { mutableStateOf("") }
-    val found = remember(q) { airports.search(q) }
+    // Off the UI thread: a slow search would swallow fast typing.
+    val result by produceState("" to emptyList<Airport>(), q) { value = withContext(Dispatchers.Default) { q to app.airports.search(q) } }
+    val found = result.second
     val ru = remember { Locale("ru") }
     OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = true)
     LazyColumn(Modifier.fillMaxSize()) {
@@ -336,7 +340,7 @@ private fun AirportSearch(label: String, onPick: (Airport) -> Unit) {
                 }
             }
         }
-        if (q.length > 1 && found.isEmpty()) item {
+        if (result.first.length > 1 && found.isEmpty()) item {
             Text("Ничего не нашлось. Попробуйте код аэропорта, например NRT.", Modifier.padding(top = 16.dp), color = Dim)
         }
     }

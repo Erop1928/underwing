@@ -165,18 +165,16 @@ object Train : Vehicle() {
         return Route(app.airports[a] ?: return null, app.airports[b] ?: return null, true)
     }
 
-    override fun description(app: App, p: Place) = corridor(app).text(p)
+    override fun description(app: App, p: Place) = corridor(app).text(p)?.let { tidy(it) }
 
     override fun onStart(app: App, route: Route?) {
         val c = corridor(app)
         way = Direction(if (route != null && c.line.snap(route.from.pos).s > c.line.snap(route.to.pos).s) -1 else 1)
         turned = false; Flight.simRate = 1.0; ride.value = null; checking.value = null; events.clear()
-        app.attitude.start()
         extra = Extra(app).also { it.start() }
     }
 
     override fun onStop(app: App) {
-        app.attitude.stop()
         extra?.stop(); extra = null
     }
 
@@ -196,20 +194,20 @@ object Train : Vehicle() {
         turned = way.sure
         ride.value = Ride(f, n.s, n.off, on, way.sign, on && c.line.tunnelAt(n.s))
         val eye = c.line.eyeAt(n.s)
-        if (!on) return f.copy(alt = eye, receivedAt = f.measuredAt)
+        if (!on) return f.copy(alt = eye, msl = eye, receivedAt = f.measuredAt)
         val track = wrap360(c.line.bearingAt(n.s) + if (way.sign > 0) 0 else 180)
-        return f.copy(pos = c.line.at(n.s), alt = eye, track = track, receivedAt = f.measuredAt)
+        return f.copy(pos = c.line.at(n.s), alt = eye, msl = eye, track = track, receivedAt = f.measuredAt)
     }
     private var turned = false
 
-    override val logHeader = ",line_s,line_off,line_lat,line_lon,line_track,eye_msl,direction,pitch_offset," +
+    override val logHeader = ",line_s,line_off,line_lat,line_lon,line_track,eye_msl,direction," +
         "mag_qx,mag_qy,mag_qz,mag_qw,mx,my,mz,ax,ay,az,gx,gy,gz,hpa,event"
 
     override fun logExtra(app: App, shown: Fix): String {
         val r = ride.value
         val e = generateSequence { events.poll() }.joinToString("; ")
-        return String.format(Locale.US, ",%.1f,%.1f,%.6f,%.6f,%.1f,%.1f,%d,%.2f", r?.s ?: 0.0, r?.off ?: 0.0, shown.pos.lat, shown.pos.lon,
-            shown.track ?: Double.NaN, shown.alt, r?.sign ?: 0, deg(app.attitude.pitchOffset)) + (extra?.csv() ?: "") + "," + e
+        return String.format(Locale.US, ",%.1f,%.1f,%.6f,%.6f,%.1f,%.1f,%d", r?.s ?: 0.0, r?.off ?: 0.0, shown.pos.lat, shown.pos.lon,
+            shown.track ?: Double.NaN, shown.alt, r?.sign ?: 0) + (extra?.csv() ?: "") + "," + e
     }
 
     /** A local train: 0.7 m/s² up and down, 80 km/h between stations, 20 seconds at each. */

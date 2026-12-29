@@ -57,7 +57,7 @@ internal class Target(val km: Double, val where: String)
 private const val REACH = 330e3
 
 internal suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = withContext(Dispatchers.Default) {
-    val enu = Enu(f.pos.lat, f.pos.lon, f.alt)
+    val enu = Enu(f.pos.lat, f.pos.lon, f.msl) // above sea level, like the places and the terrain
     val v = FloatArray(3)
     val tiles = app.world.around(f.pos, REACH)
     val items = ArrayList<ArItem>()
@@ -73,7 +73,7 @@ internal suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = 
         val nature = p.kind == Kind.PEAK || p.kind == Kind.VOLCANO || p.kind == Kind.LAKE || p.kind == Kind.ISLAND
         val rank = p.score - km * fade + if (nature) 20 else 0
         val h = max(0, p.elevation).toDouble()
-        if (rank < 8 || km * 1000 > horizon(f.alt, h)) continue
+        if (rank < 8 || km * 1000 > horizon(f.msl, h)) continue
         enu.to(p.lat, p.lon, h, v)
         items += ArItem(p, v[0], v[1], v[2], km, rank)
     }
@@ -105,7 +105,7 @@ internal suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = 
         }
     }
     val hz = FloatArray(121 * 3)
-    val r = horizon(f.alt)
+    val r = horizon(f.msl)
     for (i in 0..120) {
         val p = destination(f.pos, i * 3.0, r)
         enu.to(p.lat, p.lon, 0.0, hz, i * 3)
@@ -120,13 +120,13 @@ internal suspend fun groundAt(app: App, f: Fix, view: FloatArray): Target? = wit
     val u = -view[8].toDouble()
     val az = deg(atan2(e, n))
     val slope = u / max(1e-6, hypot(e, n))
-    val end = horizon(f.alt, 5000.0)
+    val end = horizon(f.msl, 5000.0)
     var d = 0.0
     while (d < end) {
-        val h = f.alt + d * slope + d * d * .87 / (2 * EARTH_R)
+        val h = f.msl + d * slope + d * d * .87 / (2 * EARTH_R)
         if (h > 9000 && slope > 0) return@withContext null
         val p = destination(f.pos, az, d)
-        if (h <= app.dem.height(p)) return@withContext Target(hypot(d, f.alt - h) / 1000, app.world.whereIs(p))
+        if (h <= app.dem.height(p)) return@withContext Target(hypot(d, f.msl - h) / 1000, app.world.whereIs(p))
         // Looking almost straight down the ground is a few metres away sideways, so the step follows the slope.
         d += min(max(5.0, h * .1 / max(.02, abs(slope))), d * .02 + 500)
     }
@@ -251,7 +251,7 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
             if (!taken && (t != null || p != null)) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
                 Text(p?.place?.name ?: t!!.where, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 val km = p?.km ?: t!!.km
-                Text(listOfNotNull(p?.place?.kind?.title, if (p != null) t?.where else null, vehicle.distance(km * 1000)).filter { it.isNotEmpty() }.joinToString(" · "), color = Dim, fontSize = 14.sp)
+                Text(listOfNotNull(p?.place?.kind?.title, vehicle.distance(km * 1000)).joinToString(" · "), color = Dim, fontSize = 14.sp)
             }
         }
         if (!attitude.available) Panel(Modifier.align(Alignment.Center).padding(24.dp)) {
@@ -324,7 +324,7 @@ private class ArPainter(private val dp: Float) {
     fun draw(c: android.graphics.Canvas, w: Float, h: Float, f: Float, s: ArScene, fix: Fix, a: Attitude, hits: MutableList<Hit>): ArItem? {
         if (!a.viewMatrix(m)) return null
         val now = fix.posAt(SystemClock.elapsedRealtime())
-        s.origin.to(now.lat, now.lon, fix.alt, me)
+        s.origin.to(now.lat, now.lon, fix.msl, me)
         line.strokeWidth = 1.5f * dp
         for (l in s.lines) {
             line.color = when (l.type) {

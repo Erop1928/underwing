@@ -15,7 +15,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.math.*
 
-/** [alt] is above the ellipsoid (for geometry), [msl] above sea level (for people). Speed in m/s. */
+/** [alt] is above the ellipsoid as GPS gives it, [msl] above sea level. Speed in m/s. */
 data class Fix(
     val pos: LatLon, val alt: Double, val msl: Double, val speed: Double, val track: Double?, val climb: Double,
     val time: Long, val accuracy: Float, val receivedAt: Long, val rate: Double = 1.0, val measuredAt: Long = receivedAt,
@@ -72,6 +72,7 @@ class FlightService : Service() {
     private var geoid: Double? = null
     private var lastLogged = 0L
     private var running = false
+    private var sensing = false
 
     override fun onBind(i: Intent?) = null
 
@@ -113,9 +114,20 @@ class FlightService : Service() {
             }
             if (l.hasAltitude()) prevAlt = Location(l)
             val msl = if (Build.VERSION.SDK_INT >= 34 && l.hasMslAltitude()) l.mslAltitudeMeters else l.altitude - (geoid ?: 0.0)
-            push(Fix(LatLon(l.latitude, l.longitude), l.altitude, msl, l.speed.toDouble(),
-                if (l.hasBearing() && l.speed > 3) l.bearing.toDouble() else Flight.state.value.fix?.track,
-                climb, l.time, l.accuracy, SystemClock.elapsedRealtime(), measuredAt = l.elapsedRealtimeNanos / 1_000_000))
+            // Not every receiver reports speed and course; then they come from the previous fix.
+            val pos = LatLon(l.latitude, l.longitude); val last = Flight.state.value.fix
+            val moved = last?.let { distance(it.pos, pos) } ?: 0.0
+            val gap = last?.let { (l.time - it.time) / 1000.0 } ?: 0.0
+            val speed = if (l.hasSpeed()) l.speed.toDouble() else if (gap in 0.5..30.0) moved / gap else last?.speed ?: 0.0
+            val byMotion = if (last != null && speed > 10 && moved > 30 && gap < 30) bearing(last.pos, pos) else null
+            val told = if (l.hasBearing() && speed > 3) l.bearing.toDouble() else null
+            val track = when {
+                // Trust the receiver unless it plainly contradicts the movement.
+                told != null && (byMotion == null || abs(wrap180(told - byMotion)) < 20) -> told
+                byMotion != null -> byMotion
+                else -> last?.track
+            }
+            push(Fix(pos, l.altitude, msl, speed, track, climb, l.time, l.accuracy, SystemClock.elapsedRealtime(), measuredAt = l.elapsedRealtimeNanos / 1_000_000))
         }
         @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {}
         override fun onProviderEnabled(p: String) {}
@@ -137,7 +149,9 @@ class FlightService : Service() {
         val name = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date()) + "_" + (route?.id ?: "free")
         val file = File(dir, "$name.csv")
         Flight.log = file
-        log = file.bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset${vehicle.logHeader}\n") }
+        log = file.bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset,pitch_offset${vehicle.logHeader}\n") }
+        app.attitude.start() // the log needs the attitude on every tab
+        sensing = true
         val h = Handler(Looper.getMainLooper())
         try {
             lm.registerGnssStatusCallback(onGnss, h); lm.addNmeaListener(onNmea, h)
@@ -156,8 +170,8 @@ class FlightService : Service() {
         val w = log ?: return
         val q = app.attitude.quaternion
         runCatching {
-            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
-                f.speed, f.track?.let { "%.1f".format(Locale.US, it) } ?: "", f.accuracy, Flight.state.value.satsUsed, q[0], q[1], q[2], q[3], app.attitude.yawOffset ?: Double.NaN))
+            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f,%.2f", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
+                f.speed, f.track?.let { "%.1f".format(Locale.US, it) } ?: "", f.accuracy, Flight.state.value.satsUsed, q[0], q[1], q[2], q[3], app.attitude.yawOffset ?: Double.NaN, deg(app.attitude.pitchOffset)))
             w.write(vehicle.logExtra(app, shown)); w.write("\n")
             if (f.receivedAt - lastLogged > 10_000) { w.flush(); lastLogged = f.receivedAt }
         }
@@ -168,6 +182,8 @@ class FlightService : Service() {
         lm.removeUpdates(onLocation); lm.unregisterGnssStatusCallback(onGnss); lm.removeNmeaListener(onNmea)
         runCatching { log?.close() }; log = null; Flight.log = null
         if (running) vehicle.onStop(app)
+        if (sensing) app.attitude.stop()
+        sensing = false
         running = false
     }
 
