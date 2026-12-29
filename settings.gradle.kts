@@ -5,3 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Underwing"
 include(":app")
+include(":train")

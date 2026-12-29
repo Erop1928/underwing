@@ -26,6 +26,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
@@ -42,19 +43,20 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.math.*
 
-private class ArItem(val place: Place, val e: Float, val n: Float, val u: Float, val km: Double, val rank: Double)
-private class ArLine(val type: ShapeType, val v: FloatArray)
+/** [hidden] things are behind something and are drawn faintly. */
+internal class ArItem(val place: Place, val e: Float, val n: Float, val u: Float, val km: Double, val rank: Double, val hidden: Boolean = false)
+internal class ArLine(val type: ShapeType, val v: FloatArray)
 
 /** Everything around the aircraft in metres from [origin]. */
-private class ArScene(val origin: Enu, val items: List<ArItem>, val lines: List<ArLine>, val horizon: FloatArray)
+internal class ArScene(val origin: Enu, val items: List<ArItem>, val lines: List<ArLine>, val horizon: FloatArray)
 
 private class Hit(val rect: RectF, val place: Place)
-private class Dot(val x: Float, val y: Float, val box: RectF, val place: Place, val sub: String)
-private class Target(val km: Double, val where: String)
+private class Dot(val x: Float, val y: Float, val box: RectF, val place: Place, val sub: String, val alpha: Int)
+internal class Target(val km: Double, val where: String)
 
 private const val REACH = 330e3
 
-private suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = withContext(Dispatchers.Default) {
+internal suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = withContext(Dispatchers.Default) {
     val enu = Enu(f.pos.lat, f.pos.lon, f.alt)
     val v = FloatArray(3)
     val tiles = app.world.around(f.pos, REACH)
@@ -112,7 +114,7 @@ private suspend fun buildScene(app: App, f: Fix, contours: Boolean): ArScene = w
 }
 
 /** First point where the line of sight meets the ground. */
-private suspend fun lookAt(app: App, f: Fix, view: FloatArray): Target? = withContext(Dispatchers.Default) {
+internal suspend fun groundAt(app: App, f: Fix, view: FloatArray): Target? = withContext(Dispatchers.Default) {
     val e = -view[6].toDouble()
     val n = -view[7].toDouble()
     val u = -view[8].toDouble()
@@ -196,7 +198,7 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
     DisposableEffect(Unit) { attitude.start(); onDispose { attitude.stop() } }
     LaunchedEffect(contours) {
         while (isActive) {
-            Flight.state.value.fix?.let { scene = buildScene(app, it, contours) }
+            Flight.state.value.fix?.let { scene = vehicle.scene(app, it, contours) }
             delay(1200)
         }
     }
@@ -204,7 +206,7 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
         val m = FloatArray(9)
         while (isActive) {
             val f = Flight.state.value.fix
-            target = if (f != null && attitude.viewMatrix(m)) lookAt(app, f, m) else null
+            target = if (f != null && attitude.viewMatrix(m)) vehicle.lookAt(app, f, m) else null
             delay(400)
         }
     }
@@ -213,14 +215,14 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
     Box(Modifier.fillMaxSize()) {
         if (hasCamera) CameraPreview(zoom) { a, b -> zoomRange = a..max(a, b) }
         Canvas(
-            Modifier.fillMaxSize()
+            Modifier.fillMaxSize().clipToBounds()
                 .pointerInput(Unit) { detectTapGestures { o -> hits.firstOrNull { it.rect.contains(o.x, o.y) }?.let { onPlace(it.place) } } }
                 .pointerInput(Unit) {
                     detectTransformGestures { _, pan, z, _ ->
                         if (z != 1f) zoom = (zoom * z).coerceIn(zoomRange)
                         attitude.yawOffset?.let { y ->
                             attitude.yawOffset = wrap180(y - deg(atan((pan.x / focalPx).toDouble())))
-                            attitude.pitchOffset = (attitude.pitchOffset + atan((pan.y / focalPx).toDouble())).coerceIn(-.35, .35)
+                            attitude.pitchOffset = (attitude.pitchOffset - atan((pan.y / focalPx).toDouble())).coerceIn(-.35, .35)
                         }
                     }
                 },
@@ -245,10 +247,11 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
             }
             val t = target
             val p = focus
-            if (t != null || p != null) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
+            val taken = vehicle.CameraExtras(this, state)
+            if (!taken && (t != null || p != null)) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
                 Text(p?.place?.name ?: t!!.where, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 val km = p?.km ?: t!!.km
-                Text(listOfNotNull(p?.place?.kind?.title, if (p != null) t?.where else null, "${km.roundToInt()} км").joinToString(" · "), color = Dim, fontSize = 14.sp)
+                Text(listOfNotNull(p?.place?.kind?.title, if (p != null) t?.where else null, vehicle.distance(km * 1000)).filter { it.isNotEmpty() }.joinToString(" · "), color = Dim, fontSize = 14.sp)
             }
         }
         if (!attitude.available) Panel(Modifier.align(Alignment.Center).padding(24.dp)) {
@@ -264,18 +267,17 @@ private fun BoxScope.Calibration(fix: Fix?, onSide: (Double) -> Unit) {
         Spacer(Modifier.height(8.dp))
         if (fix?.track == null) {
             Text(
-                if (fix == null) "Жду сигнал GPS. Поднесите телефон к иллюминатору: первый поиск спутников может занять несколько минут."
-                else "Направление станет известно, когда самолёт поедет.", color = Dim,
+                if (fix == null) vehicle.waitGps else vehicle.noTrack, color = Dim,
             )
         } else {
-            Text("Направьте камеру прямо в иллюминатор, под прямым углом к борту, и выберите сторону по ходу полёта.", color = Dim)
+            Text(vehicle.aim, color = Dim)
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button({ onSide(-90.0) }, Modifier.weight(1f).height(52.dp)) { Text("Слева") }
                 Button({ onSide(90.0) }, Modifier.weight(1f).height(52.dp)) { Text("Справа") }
             }
             Spacer(Modifier.height(12.dp))
-            Text("Если подписи сдвинуты, перетащите их пальцем на место. Удобно совмещать контуры берега и линию горизонта.", color = Dim, fontSize = 13.sp)
+            Text(vehicle.dragHint, color = Dim, fontSize = 13.sp)
         }
     }
 }
@@ -308,7 +310,7 @@ private class ArPainter(private val dp: Float) {
         var ok = false
         for (i in 0 until v.size / 3) {
             view(v[3 * i], v[3 * i + 1], v[3 * i + 2])
-            if (out[2] > 100f) {
+            if (out[2] > vehicle.nearLine) {
                 val x = w / 2 + f * out[0] / out[2]
                 val y = h / 2 - f * out[1] / out[2]
                 val near = abs(x - w / 2) < 3 * w && abs(y - h / 2) < 3 * h
@@ -328,6 +330,7 @@ private class ArPainter(private val dp: Float) {
             line.color = when (l.type) {
                 ShapeType.LAND -> 0xCCFFE2A8.toInt()
                 ShapeType.BORDER -> 0x99FF8A7A.toInt()
+                ShapeType.BUILDING -> 0xB3FFC45C.toInt()
                 else -> 0xB36EC6FF.toInt()
             }
             polyline(c, l.v, w, h, f)
@@ -344,7 +347,7 @@ private class ArPainter(private val dp: Float) {
         for (it in s.items) {
             if (placed.size >= 14) break
             view(it.e, it.n, it.u)
-            if (out[2] < 200f) continue
+            if (out[2] < vehicle.nearPlace) continue
             val x = w / 2 + f * out[0] / out[2]
             val y = h / 2 - f * out[1] / out[2]
             if (x < 0 || x > w || y < 0 || y > h) continue
@@ -353,7 +356,7 @@ private class ArPainter(private val dp: Float) {
             // One label per spot: a crowd of suburbs would hide the ground.
             if (dots.any { d -> hypot(d.x - x, d.y - y) < 34 * dp }) continue
             val summit = p.kind == Kind.PEAK || p.kind == Kind.VOLCANO
-            val sub = "${it.km.roundToInt()} км" + if (summit) " · ${p.elevation} м" else ""
+            val sub = vehicle.distance(it.km * 1000) + if (summit) " · ${p.elevation} м" else ""
             val tw = max(text.measureText(p.name), small.measureText(sub)) + 18 * dp
             val th = 36 * dp
             val left = (x - tw / 2).coerceIn(4 * dp, max(4 * dp, w - tw - 4 * dp))
@@ -361,12 +364,15 @@ private class ArPainter(private val dp: Float) {
             for (step in 1..5) {
                 val top = y - step * (th + 4 * dp) - 8 * dp
                 val q = RectF(left, top, left + tw, top + th)
-                if (top > 64 * dp && placed.none { o -> RectF.intersects(o, q) }) { r = q; break }
+                if (top > vehicle.labelTop * dp && placed.none { o -> RectF.intersects(o, q) }) { r = q; break }
+            }
+            if (r == null && vehicle.labelsBelow) RectF(left, y + 12 * dp, left + tw, y + 12 * dp + th).let { q ->
+                if (q.top > vehicle.labelTop * dp && placed.none { o -> RectF.intersects(o, q) }) r = q
             }
             if (r == null) continue
             placed += r
             names += p.name
-            dots += Dot(x, y, r, p, sub)
+            dots += Dot(x, y, r, p, sub, if (it.hidden) 150 else 255)
             hits += Hit(r, p)
             val d = hypot(x - w / 2, y - h / 2)
             if (d < bestD) { bestD = d; best = it }
@@ -375,15 +381,19 @@ private class ArPainter(private val dp: Float) {
         line.strokeWidth = 1.2f * dp
         for (d in dots) {
             line.color = kindColor(d.place.kind)
+            line.alpha = d.alpha
             box.color = line.color
-            c.drawLine(d.x, d.y, d.x.coerceIn(d.box.left + 8 * dp, d.box.right - 8 * dp), d.box.bottom, line)
+            c.drawLine(d.x, d.y, d.x.coerceIn(d.box.left + 8 * dp, d.box.right - 8 * dp), if (d.box.top > d.y) d.box.top else d.box.bottom, line)
             c.drawCircle(d.x, d.y, 4 * dp, box)
         }
         for (d in dots) {
             box.color = 0xE60B1220.toInt()
+            box.alpha = min(0xE6, d.alpha)
+            text.alpha = d.alpha
             c.drawRoundRect(d.box, 8 * dp, 8 * dp, box)
             c.drawText(d.place.name, d.box.left + 9 * dp, d.box.top + 16 * dp, text)
             small.color = kindColor(d.place.kind)
+            small.alpha = d.alpha
             c.drawText(d.sub, d.box.left + 9 * dp, d.box.top + 30 * dp, small)
         }
         line.color = -1

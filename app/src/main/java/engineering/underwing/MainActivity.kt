@@ -56,6 +56,11 @@ fun kindColor(k: Kind): Int = when (k) {
     Kind.AIRPORT -> 0xFFC3B5FF
     Kind.LANDMARK -> 0xFFF59BD0
     Kind.REGION -> 0xFFB9D8A6
+    Kind.STATION -> 0xFFFFE04A
+    Kind.BUILDING -> 0xFFC9D3E0
+    Kind.TOWER -> 0xFFFF9E7A
+    Kind.TEMPLE -> 0xFFF59BD0
+    Kind.PARK -> 0xFF8EE0B0
 }.toInt()
 
 fun spaced(n: Long): String = String.format(Locale.US, "%,d", n).replace(',', ' ')
@@ -81,7 +86,7 @@ class MainActivity : ComponentActivity() {
                         val keep = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                         if (state.active) window.addFlags(keep) else window.clearFlags(keep)
                     }
-                    if (state.active) FlightScreen(state) else Home()
+                    if (state.active) FlightScreen(state) else vehicle.Home()
                 }
             }
         }
@@ -105,12 +110,11 @@ fun Chip(text: String, onClick: () -> Unit) {
     ) { Text(text, fontSize = 14.sp) }
 }
 
+/** Asks for the permissions, then starts the recording or the demonstration. */
 @Composable
-private fun Home() {
+internal fun rememberStart(): (Route?, Boolean) -> Unit {
     val context = LocalContext.current
     val app = context.app
-    val routes by app.routes.list.collectAsStateWithLifecycle()
-    var adding by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<Pair<Route?, Boolean>?>(null) }
     var refused by remember { mutableStateOf(false) }
     var gpsOff by remember { mutableStateOf(false) }
@@ -136,7 +140,24 @@ private fun Home() {
         // A refused camera or notification still allows flying with the map.
         if (need.isEmpty()) go(r, demo) else { pending = r to demo; ask.launch(need.toTypedArray()) }
     }
+    if (refused) AlertDialog(
+        { refused = false }, { TextButton({ refused = false }) { Text("Понятно") } }, title = { Text("Нужна геопозиция") },
+        text = { Text(vehicle.whyLocation) },
+    )
+    if (gpsOff) AlertDialog(
+        { gpsOff = false },
+        { TextButton({ gpsOff = false; context.startActivity(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }) { Text("Открыть настройки") } },
+        title = { Text("Геолокация выключена") }, text = { Text(vehicle.gpsOffHint) },
+    )
+    return ::start
+}
 
+@Composable
+internal fun FlightHome() {
+    val app = LocalContext.current.app
+    val routes by app.routes.list.collectAsStateWithLifecycle()
+    var adding by remember { mutableStateOf(false) }
+    val start = rememberStart()
     if (adding) {
         BackHandler { adding = false }
         AddRoute { adding = false }
@@ -166,15 +187,6 @@ private fun Home() {
             Text("Данные: GeoNames (CC BY 4.0), Natural Earth, OurAirports, Mapzen Terrain Tiles, Википедия (CC BY-SA 4.0)", color = Dim, fontSize = 12.sp)
         }
     }
-    if (refused) AlertDialog(
-        { refused = false }, { TextButton({ refused = false }) { Text("Понятно") } }, title = { Text("Нужна геопозиция") },
-        text = { Text("Без точной геопозиции приложение не узнает, где летит самолёт. Разрешите её в настройках приложения.") },
-    )
-    if (gpsOff) AlertDialog(
-        { gpsOff = false },
-        { TextButton({ gpsOff = false; context.startActivity(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }) { Text("Открыть настройки") } },
-        title = { Text("Геолокация выключена") }, text = { Text("Включите её: GPS работает и в авиарежиме.") },
-    )
 }
 
 @Composable
@@ -249,19 +261,19 @@ fun HighlightRow(h: Highlight, lead: String, onClick: (() -> Unit)? = null) {
 }
 
 @Composable
-private fun Recordings() {
+internal fun Recordings() {
     val context = LocalContext.current
     val files = remember { Logs.list(context) }
     if (files.isEmpty()) return
     Panel(Modifier.fillMaxWidth()) {
-        Text("Записи полётов", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Text(vehicle.logsTitle, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         files.take(12).forEach { f ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(f.nameWithoutExtension.replace('_', ' '), Modifier.weight(1f))
                 IconButton({
                     val gpx = Logs.gpx(context, f)
                     val csv = f.copyTo(File(gpx.parentFile, f.name), true)
-                    val uris = ArrayList(listOf(gpx, csv).map { FileProvider.getUriForFile(context, context.packageName + ".files", it) })
+                    val uris = ArrayList((listOf(gpx, csv) + Logs.photos(context, f)).map { FileProvider.getUriForFile(context, context.packageName + ".files", it) })
                     val send = Intent(Intent.ACTION_SEND_MULTIPLE).setType("application/octet-stream")
                         .putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     context.startActivity(Intent.createChooser(send, "Поделиться записью"))

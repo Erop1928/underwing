@@ -18,12 +18,12 @@ import kotlin.math.*
 /** [alt] is above the ellipsoid (for geometry), [msl] above sea level (for people). Speed in m/s. */
 data class Fix(
     val pos: LatLon, val alt: Double, val msl: Double, val speed: Double, val track: Double?, val climb: Double,
-    val time: Long, val accuracy: Float, val receivedAt: Long, val rate: Double = 1.0,
+    val time: Long, val accuracy: Float, val receivedAt: Long, val rate: Double = 1.0, val measuredAt: Long = receivedAt,
 ) {
     /** Position now, carried forward from the last fix; stops guessing after a few seconds without GPS. */
     fun posAt(now: Long): LatLon {
         val dt = ((now - receivedAt) / 1000.0).coerceIn(0.0, 5.0) * rate
-        return if (track == null || speed < 5) pos else destination(pos, track, speed * dt)
+        return if (track == null || speed < vehicle.carrySpeed) pos else destination(pos, track, speed * dt)
     }
 }
 
@@ -60,6 +60,8 @@ object Flight {
     }
     fun stop(c: Context) { c.startService(Intent(c, FlightService::class.java).setAction("stop")) }
     @Volatile var simRate = 10.0
+    /** The log being written, if any. */
+    @Volatile var log: File? = null
 }
 
 /** Keeps GPS and the flight log running with the screen off. */
@@ -85,17 +87,18 @@ class FlightService : Service() {
         foreground(route)
         Flight.state.value = FlightState(true, route, sim, startedAt = System.currentTimeMillis())
         running = true
-        if (sim && route != null) simulate(route) else listen(route)
+        vehicle.onStart(app, route)
+        if (sim && route != null) scope.launch { vehicle.demo(app, route, ::push) } else listen(route)
         return if (sim) START_NOT_STICKY else START_STICKY
     }
 
     private fun foreground(route: Route?) {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel("flight", "Запись полёта", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel("flight", vehicle.logTitle, NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
         val stop = PendingIntent.getService(this, 1, Intent(this, FlightService::class.java).setAction("stop"), PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(this, "flight").setSmallIcon(R.drawable.ic_plane).setContentIntent(open).setOngoing(true)
-            .setContentTitle(route?.let { "${it.from.city} → ${it.to.city}" } ?: "Свободный полёт").setContentText("Идёт запись полёта")
+        val n = Notification.Builder(this, "flight").setSmallIcon(vehicle.icon).setContentIntent(open).setOngoing(true)
+            .setContentTitle(route?.let { "${it.from.city} → ${it.to.city}" } ?: vehicle.freeTitle).setContentText(vehicle.logText)
             .addAction(Notification.Action.Builder(null, "Завершить", stop).build()).build()
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION) else startForeground(1, n)
     }
@@ -112,7 +115,7 @@ class FlightService : Service() {
             val msl = if (Build.VERSION.SDK_INT >= 34 && l.hasMslAltitude()) l.mslAltitudeMeters else l.altitude - (geoid ?: 0.0)
             push(Fix(LatLon(l.latitude, l.longitude), l.altitude, msl, l.speed.toDouble(),
                 if (l.hasBearing() && l.speed > 3) l.bearing.toDouble() else Flight.state.value.fix?.track,
-                climb, l.time, l.accuracy, SystemClock.elapsedRealtime()))
+                climb, l.time, l.accuracy, SystemClock.elapsedRealtime(), measuredAt = l.elapsedRealtimeNanos / 1_000_000))
         }
         @Deprecated("Deprecated in Java") override fun onStatusChanged(p: String?, s: Int, e: Bundle?) {}
         override fun onProviderEnabled(p: String) {}
@@ -132,7 +135,9 @@ class FlightService : Service() {
     private fun listen(route: Route?) {
         val dir = File(getExternalFilesDir(null) ?: filesDir, "flights").apply { mkdirs() }
         val name = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date()) + "_" + (route?.id ?: "free")
-        log = File(dir, "$name.csv").bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset\n") }
+        val file = File(dir, "$name.csv")
+        Flight.log = file
+        log = file.bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset${vehicle.logHeader}\n") }
         val h = Handler(Looper.getMainLooper())
         try {
             lm.registerGnssStatusCallback(onGnss, h); lm.addNmeaListener(onNmea, h)
@@ -141,44 +146,28 @@ class FlightService : Service() {
     }
 
     private fun push(f: Fix) {
+        val shown = vehicle.refine(app, f)
         Flight.state.update { s ->
             val prev = s.trail.lastOrNull()
-            val step = prev?.let { distance(it, f.pos) } ?: 0.0
-            val add = prev == null || step > 1000
-            s.copy(fix = f, flown = if (add) s.flown + step else s.flown, trail = if (add) s.trail + f.pos else s.trail)
+            val step = prev?.let { distance(it, shown.pos) } ?: 0.0
+            val add = prev == null || step > vehicle.trailStep
+            s.copy(fix = shown, flown = if (add) s.flown + step else s.flown, trail = if (add) s.trail + shown.pos else s.trail)
         }
         val w = log ?: return
         val q = app.attitude.quaternion
         runCatching {
-            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f\n", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
+            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
                 f.speed, f.track?.let { "%.1f".format(Locale.US, it) } ?: "", f.accuracy, Flight.state.value.satsUsed, q[0], q[1], q[2], q[3], app.attitude.yawOffset ?: Double.NaN))
+            w.write(vehicle.logExtra(app, shown)); w.write("\n")
             if (f.receivedAt - lastLogged > 10_000) { w.flush(); lastLogged = f.receivedAt }
-        }
-    }
-
-    /** A demonstration flight along the great circle, starting in cruise climb. */
-    private fun simulate(r: Route) {
-        scope.launch {
-            var d = min(r.length * .03, 60e3); var t = System.currentTimeMillis()
-            while (isActive) {
-                val rate = Flight.simRate; val f = (d / r.length).coerceIn(0.0, 1.0)
-                val p = along(r.from.pos, r.to.pos, f)
-                val edge = min(d, r.length - d)
-                val alt = min(10900.0, 300 + edge / 200e3 * 10600)
-                val v = min(240.0, 90 + edge / 200e3 * 150)
-                val climb = if (edge >= 200e3) 0.0 else 10600 / 200e3 * v * if (d < r.length / 2) 1 else -1
-                val track = if (f < .999) bearing(p, r.to.pos) else Flight.state.value.fix?.track
-                push(Fix(p, alt, alt, if (f < 1) v else 0.0, track, climb, t, 5f, SystemClock.elapsedRealtime(), rate))
-                delay(1000)
-                d += v * rate; t += (1000 * rate).toLong()
-            }
         }
     }
 
     private fun halt() {
         scope.coroutineContext.cancelChildren()
         lm.removeUpdates(onLocation); lm.unregisterGnssStatusCallback(onGnss); lm.removeNmeaListener(onNmea)
-        runCatching { log?.close() }; log = null
+        runCatching { log?.close() }; log = null; Flight.log = null
+        if (running) vehicle.onStop(app)
         running = false
     }
 
@@ -195,6 +184,13 @@ class FlightService : Service() {
 object Logs {
     fun dir(c: Context) = File(c.getExternalFilesDir(null) ?: c.filesDir, "flights")
     fun list(c: Context): List<File> = dir(c).listFiles { f -> f.extension == "csv" && f.length() > 300 }?.sortedByDescending { it.name } ?: emptyList()
+
+    /** Pictures saved during the recording, copied to where they can be shared from. */
+    fun photos(c: Context, csv: File): List<File> {
+        val out = File(c.cacheDir, "share").apply { mkdirs() }
+        return dir(c).listFiles { f -> f.extension == "jpg" && f.name.startsWith(csv.nameWithoutExtension) }
+            ?.map { it.copyTo(File(out, it.name), true) } ?: emptyList()
+    }
 
     fun gpx(c: Context, csv: File): File {
         val out = File(File(c.cacheDir, "share").apply { mkdirs() }, csv.nameWithoutExtension + ".gpx")

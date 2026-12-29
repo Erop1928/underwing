@@ -8,7 +8,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.PhotoCamera
-import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,7 +32,7 @@ import kotlin.math.*
 fun FlightScreen(state: FlightState) {
     var tab by remember { mutableIntStateOf(1) }
     var place by remember { mutableStateOf<Place?>(null) }
-    val tabs = listOf("Камера" to Icons.Outlined.PhotoCamera, "Карта" to Icons.Outlined.Map, "Полёт" to Icons.Outlined.Speed)
+    val tabs = listOf("Камера" to Icons.Outlined.PhotoCamera, "Карта" to Icons.Outlined.Map, vehicle.infoTab)
     Scaffold(containerColor = Night, contentColor = Color.White, bottomBar = {
         NavigationBar(containerColor = CardColor) {
             tabs.forEachIndexed { i, (t, icon) -> NavigationBarItem(tab == i, { tab = i }, { Icon(icon, null) }, label = { Text(t) }) }
@@ -45,7 +44,7 @@ fun FlightScreen(state: FlightState) {
                 when (tab) {
                     0 -> ArScreen(state) { place = it }
                     1 -> MapScreen(state) { place = it }
-                    else -> InfoScreen(state) { place = it }
+                    else -> vehicle.Info(state) { place = it }
                 }
             }
         }
@@ -57,8 +56,8 @@ fun FlightScreen(state: FlightState) {
 private fun DemoBar() {
     var rate by remember { mutableDoubleStateOf(Flight.simRate) }
     Row(Modifier.fillMaxWidth().background(Color(0xFF3A3220)).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("Демо-полёт", Modifier.weight(1f), color = Amber, fontWeight = FontWeight.SemiBold)
-        listOf(1.0, 10.0, 60.0).forEach { x ->
+        Text(vehicle.demoTitle, Modifier.weight(1f), color = Amber, fontWeight = FontWeight.SemiBold)
+        vehicle.demoRates.forEach { x ->
             TextButton({ rate = x; Flight.simRate = x }) { Text("×${x.toInt()}", color = if (rate == x) Amber else Dim) }
         }
     }
@@ -78,8 +77,10 @@ private fun PlaceSheet(p: Place, fix: Fix?, close: () -> Unit) {
             Text(listOf(p.kind.title, where).filter { it.isNotEmpty() }.joinToString(" · "), color = Color(kindColor(p.kind)))
             Spacer(Modifier.height(14.dp))
             if (p.population > 0) Line("Население", spaced(p.population.toLong()))
-            if (p.elevation > 0 && p.kind != Kind.RIVER && p.kind != Kind.REGION) Line("Высота", "${spaced(p.elevation.toLong())} м")
-            fix?.let { Line("От самолёта", "${spaced(distance(it.pos, p.pos) / 1000)} км на ${windRose(bearing(it.pos, p.pos))}") }
+            if (p.height > 0 && p.kind != Kind.STATION) Line("Высота", "${p.height} м")
+            if (p.elevation > 0 && !p.kind.built && p.kind != Kind.RIVER && p.kind != Kind.REGION) Line("Высота", "${spaced(p.elevation.toLong())} м")
+            fix?.let { Line(vehicle.fromHere, "${vehicle.distance(distance(it.pos, p.pos))} на ${windRose(bearing(it.pos, p.pos))}") }
+            vehicle.SheetExtras(p, close)
             text?.let {
                 Spacer(Modifier.height(14.dp))
                 Text(it, lineHeight = 22.sp)
@@ -91,14 +92,14 @@ private fun PlaceSheet(p: Place, fix: Fix?, close: () -> Unit) {
 }
 
 @Composable
-private fun Line(a: String, b: String) = Row(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
+internal fun Line(a: String, b: String) = Row(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
     Text(a, Modifier.weight(1f), color = Dim)
     Spacer(Modifier.width(12.dp))
     Text(b, Modifier.weight(1.2f), fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
 }
 
 @Composable
-private fun RowScope.Big(label: String, value: String, unit: String, second: String) = Panel(Modifier.weight(1f)) {
+internal fun RowScope.Big(label: String, value: String, unit: String, second: String) = Panel(Modifier.weight(1f)) {
     Text(label, color = Dim, fontSize = 13.sp)
     Row(verticalAlignment = Alignment.Bottom) {
         Text(value, fontSize = 32.sp, fontWeight = FontWeight.Bold)
@@ -122,7 +123,7 @@ private fun nextSun(s: FlightState): Pair<Boolean, Long>? {
 }
 
 @Composable
-private fun InfoScreen(s: FlightState, onPlace: (Place) -> Unit) {
+internal fun InfoScreen(s: FlightState, onPlace: (Place) -> Unit) {
     val context = LocalContext.current
     val app = context.app
     val f = s.fix

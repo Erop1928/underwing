@@ -20,7 +20,7 @@ import kotlin.math.*
 data class Route(val from: Airport, val to: Airport, val ready: Boolean) {
     val id get() = "${from.iata}-${to.iata}"
     val length by lazy { distance(from.pos, to.pos) }
-    val path by lazy { greatCircle(from.pos, to.pos, 50e3) }
+    val path by lazy { vehicle.path(this) }
 }
 
 data class Download(val done: Int, val total: Int, val stage: String, val error: String? = null)
@@ -28,7 +28,7 @@ data class Download(val done: Int, val total: Int, val stage: String, val error:
 /** An object worth looking at along the route, and which window it is on. */
 class Highlight(val place: Place, val atKm: Double, val offKm: Double, val left: Boolean, val weight: Double)
 
-class Routes(context: Context, private val world: World, private val airports: Airports, private val dem: Dem, private val demDir: File) {
+class Routes(private val context: Context, private val world: World, private val airports: Airports, private val dem: Dem, private val demDir: File) {
     private val file = File(context.filesDir, "routes.json")
     private val wikiDir = File(context.filesDir, "wiki").apply { mkdirs() }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -51,7 +51,7 @@ class Routes(context: Context, private val world: World, private val airports: A
         file.writeText(a.toString())
     }
 
-    fun find(id: String?) = list.value.find { it.id == id }
+    fun find(id: String?) = list.value.find { it.id == id } ?: vehicle.route(context.app, id)
 
     fun add(from: Airport, to: Airport): Route {
         val r = Route(from, to, false)
@@ -172,6 +172,7 @@ class Routes(context: Context, private val world: World, private val airports: A
 
     suspend fun description(place: Place): String? = withContext(Dispatchers.IO) {
         if (place.wiki.isEmpty()) return@withContext null
+        vehicle.description(context.app, place)?.let { return@withContext it }
         for (r in list.value) {
             if (r.id != wikiId) {
                 val f = File(wikiDir, "${r.id}.json")

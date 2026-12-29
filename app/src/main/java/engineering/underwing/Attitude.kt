@@ -21,6 +21,7 @@ class Attitude(context: Context) : SensorEventListener {
     val available get() = sensor != null
     @Volatile var quaternion = floatArrayOf(0f, 0f, 0f, 1f); private set
     @Volatile var yawOffset: Double? = null
+    /** Radians; a positive one lifts the labels. */
     @Volatile var pitchOffset = 0.0
 
     fun start() { if (users++ == 0 && sensor != null) sm.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME) }
