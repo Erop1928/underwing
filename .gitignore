@@ -1,0 +1,11 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.jks
+keystore.properties
+tools/raw/
+.idea/
+.hqc/
+.claude/
+.kotlin/
