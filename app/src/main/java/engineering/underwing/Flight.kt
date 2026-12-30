@@ -162,6 +162,7 @@ class FlightService : Service() {
 
     private fun push(f: Fix) {
         val shown = vehicle.refine(app, f)
+        app.attitude.course(shown.track)
         Flight.state.update { s ->
             val prev = s.trail.lastOrNull()
             val step = prev?.let { distance(it, shown.pos) } ?: 0.0
