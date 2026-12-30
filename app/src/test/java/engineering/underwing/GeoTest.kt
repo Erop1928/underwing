@@ -51,4 +51,23 @@ class GeoTest {
             tidy("Чжанцзяко́у (кит. трад. 張家口, монг. (Калган)) — городской округ в провинции Хэбэй. Население около 4 млн человек. Город стоит на..."),
         )
     }
+
+    /** Without a gyroscope: the tilt is kept, the camera has azimuth 0, the axes stay perpendicular. */
+    @Test fun attitudeFromTheAccelerometer() {
+        for (a in listOf(floatArrayOf(-1.04f, 7.67f, 5.9f), floatArrayOf(0f, 9.8f, 0f), floatArrayOf(9.8f, .1f, -1f), floatArrayOf(-9f, 0f, 3f), floatArrayOf(.1f, .2f, 9.8f), floatArrayOf(1f, -9f, 2f), floatArrayOf(0f, .5f, -9.8f))) {
+            val (x, y, z, w) = leveled(a[0], a[1], a[2])!!
+            val n = kotlin.math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2])
+            assertEquals(1f, x * x + y * y + z * z + w * w, 1e-4f)
+            // The third row of the matrix is the vertical in the device's axes.
+            assertEquals(a[0] / n, 2 * (x * z - y * w), 1e-3f)
+            assertEquals(a[1] / n, 2 * (y * z + x * w), 1e-3f)
+            assertEquals(a[2] / n, 1 - 2 * (x * x + y * y), 1e-3f)
+            val flat = kotlin.math.hypot(a[0], a[1]) / n <= .15f
+            val east = if (flat) 2 * (x * y - z * w) else -2 * (x * z + y * w)
+            val north = if (flat) 1 - 2 * (x * x + z * z) else -2 * (y * z - x * w)
+            assertEquals(0f, east, 1e-3f)
+            assertTrue(north > 0)
+        }
+        assertEquals(null, leveled(0f, .1f, 0f))
+    }
 }

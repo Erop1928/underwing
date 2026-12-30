@@ -252,6 +252,11 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
                 Text(listOfNotNull(p?.place?.kind?.title, "${km.roundToInt()} км").joinToString(" · "), color = Dim, fontSize = 14.sp)
             }
         }
+        var read by remember { mutableStateOf(false) }
+        if (attitude.available && attitude.silent && calibrated && !read) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp, 0.dp, 12.dp, 104.dp).fillMaxWidth(), { read = true }) {
+            Text("Гироскоп телефона молчит: повороты вбок не видны. Держите телефон прямо к окну, а подписи подвиньте пальцем. Обычно помогает перезагрузка телефона.", fontSize = 14.sp)
+            Text("Нажмите, чтобы скрыть", color = Dim, fontSize = 13.sp)
+        }
         if (!attitude.available) Panel(Modifier.align(Alignment.Center).padding(24.dp)) {
             Text("В этом телефоне нет гироскопа, подписи через камеру работать не будут. Пользуйтесь картой.")
         }

@@ -147,7 +147,7 @@ class FlightService : Service() {
     private fun listen(route: Route?) {
         val dir = File(getExternalFilesDir(null) ?: filesDir, "flights").apply { mkdirs() }
         val name = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date()) + "_" + (route?.id ?: "free")
-        log = File(dir, "$name.csv").bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset,pitch_offset\n") }
+        log = File(dir, "$name.csv").bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset,pitch_offset,gyro\n") }
         val h = Handler(Looper.getMainLooper())
         try {
             lm.registerGnssStatusCallback(onGnss, h); lm.addNmeaListener(onNmea, h)
@@ -156,6 +156,7 @@ class FlightService : Service() {
     }
 
     private fun push(f: Fix) {
+        app.attitude.course(f.track)
         Flight.state.update { s ->
             val prev = s.trail.lastOrNull()
             val step = prev?.let { distance(it, f.pos) } ?: 0.0
@@ -165,8 +166,8 @@ class FlightService : Service() {
         val w = log ?: return
         val q = app.attitude.quaternion
         runCatching {
-            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f,%.2f\n", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
-                f.speed, f.track?.let { "%.1f".format(Locale.US, it) } ?: "", f.accuracy, Flight.state.value.satsUsed, q[0], q[1], q[2], q[3], app.attitude.yawOffset ?: Double.NaN, deg(app.attitude.pitchOffset)))
+            w.write(String.format(Locale.US, "%d,%.6f,%.6f,%.1f,%.1f,%.1f,%s,%.0f,%d,%.4f,%.4f,%.4f,%.4f,%.1f,%.2f,%d\n", f.time, f.pos.lat, f.pos.lon, f.alt, f.msl,
+                f.speed, f.track?.let { "%.1f".format(Locale.US, it) } ?: "", f.accuracy, Flight.state.value.satsUsed, q[0], q[1], q[2], q[3], app.attitude.yawOffset ?: Double.NaN, deg(app.attitude.pitchOffset), if (app.attitude.silent) 0 else 1))
             if (f.receivedAt - lastLogged > 10_000) { w.flush(); lastLogged = f.receivedAt }
         }
     }
