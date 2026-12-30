@@ -88,6 +88,9 @@ class FlightService : Service() {
         foreground(route)
         Flight.state.value = FlightState(true, route, sim, startedAt = System.currentTimeMillis())
         running = true
+        // For the whole flight: the heading reference starts anew each time the sensor is switched on, and the log needs it on every tab.
+        app.attitude.start()
+        sensing = true
         vehicle.onStart(app, route)
         if (sim && route != null) scope.launch { vehicle.demo(app, route, ::push) } else listen(route)
         return if (sim) START_NOT_STICKY else START_STICKY
@@ -150,8 +153,6 @@ class FlightService : Service() {
         val file = File(dir, "$name.csv")
         Flight.log = file
         log = file.bufferedWriter().also { it.write("time_ms,lat,lon,alt_ellipsoid,alt_msl,speed_ms,track,accuracy,sats_used,qx,qy,qz,qw,yaw_offset,pitch_offset${vehicle.logHeader}\n") }
-        app.attitude.start() // the log needs the attitude on every tab
-        sensing = true
         val h = Handler(Looper.getMainLooper())
         try {
             lm.registerGnssStatusCallback(onGnss, h); lm.addNmeaListener(onNmea, h)

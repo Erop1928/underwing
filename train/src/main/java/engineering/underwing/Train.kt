@@ -171,14 +171,10 @@ object Train : Vehicle() {
         val c = corridor(app)
         way = Direction(if (route != null && c.line.snap(route.from.pos).s > c.line.snap(route.to.pos).s) -1 else 1)
         turned = false; Flight.simRate = 1.0; ride.value = null; checking.value = null; events.clear()
-        // From the very start, in the demonstration too: the heading wanders by tens of degrees in the first seconds after
-        // the sensor is switched on, and begins anew after every pause.
-        app.attitude.start()
         extra = Extra(app).also { it.start() }
     }
 
     override fun onStop(app: App) {
-        app.attitude.stop()
         extra?.stop(); extra = null
     }
 
