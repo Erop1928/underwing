@@ -11,19 +11,25 @@ import kotlin.math.*
 
 enum class Kind(val title: String) {
     CITY("Населённый пункт"), PEAK("Гора"), VOLCANO("Вулкан"), LAKE("Озеро"), ISLAND("Остров"),
-    AIRPORT("Аэропорт"), LANDMARK("Достопримечательность"), REGION("Местность"), SEA("Море, залив"), RIVER("Река")
+    AIRPORT("Аэропорт"), LANDMARK("Достопримечательность"), REGION("Местность"), SEA("Море, залив"), RIVER("Река"),
+    STATION("Станция"), BUILDING("Здание"), TOWER("Башня"), TEMPLE("Храм"), PARK("Парк");
+
+    /** Has a height and a radius of its own, kept where the others have the population. */
+    val built get() = this >= STATION
 }
 
 class Place(
     val kind: Kind, val score: Int, val lat: Double, val lon: Double, val elevation: Int,
     val population: Int, val name: String, val localName: String, val wiki: String,
+    /** Metres, for [Kind.built]; the top is at [elevation]. */
+    val height: Int = 0, val radius: Int = 0,
 ) { val pos get() = LatLon(lat, lon) }
 
 enum class ShapeType {
-    LAND, LAKE, RIVER, COUNTRY, ADMIN1, BORDER;
+    LAND, LAKE, RIVER, COUNTRY, ADMIN1, BORDER, PARK, RAIL, ROAD, BUILDING;
 
     /** Rings; the others are open lines. */
-    val closed get() = this != RIVER && this != BORDER
+    val closed get() = this != RIVER && this != BORDER && this != RAIL && this != ROAD
 }
 
 /** Coordinates are lat, lon pairs. [hole] rings continue the polygon started by the previous shape. */
@@ -57,9 +63,13 @@ class GeoTile(val iy: Int, val ix: Int, val places: List<Place>, val shapes: Lis
 
 /** The bundled world database, see tools/build_data.py for the format. */
 class World(private val context: Context) {
-    companion object { const val T = 5.0; const val COLS = 72; const val ROWS = 36 }
+    companion object {
+        val T = vehicle.tile
+        val COLS = (360 / T).roundToInt()
+        val ROWS = (180 / T).roundToInt()
+    }
 
-    private val cache = LruCache<Int, GeoTile>(60)
+    private val cache = LruCache<Int, GeoTile>(vehicle.tileCache)
 
     fun key(iy: Int, ix: Int) = iy * COLS + Math.floorMod(ix, COLS)
     fun peek(key: Int): GeoTile? = cache.get(key)
@@ -68,7 +78,7 @@ class World(private val context: Context) {
         read(key / COLS, key % COLS).also { cache.put(key, it) }
     }
 
-    private fun read(iy: Int, ix: Int): GeoTile {
+    internal fun read(iy: Int, ix: Int): GeoTile {
         val bytes = try {
             context.assets.open("geo/${iy}_$ix.bin").use { it.readBytes() }
         } catch (e: FileNotFoundException) { return GeoTile(iy, ix, emptyList(), emptyList()) }
@@ -78,7 +88,9 @@ class World(private val context: Context) {
         val places = List(d.readInt()) {
             val k = kinds[d.readUnsignedByte()]; val score = d.readUnsignedByte()
             val la = s + d.readUnsignedShort() * q; val lo = w + d.readUnsignedShort() * q
-            Place(k, score, la, lo, d.readShort().toInt(), d.readInt(), str(), str(), str())
+            val elevation = d.readShort().toInt(); val n = d.readInt()
+            if (k.built) Place(k, score, la, lo, elevation, 0, str(), str(), str(), n and 0xffff, n ushr 16)
+            else Place(k, score, la, lo, elevation, n, str(), str(), str())
         }
         val shapes = List(d.readInt()) {
             val t = d.readUnsignedByte(); val type = types[t and 0x7f]; val name = str(); val n = d.readUnsignedShort()
@@ -116,8 +128,8 @@ class World(private val context: Context) {
     }
 
     private suspend fun seaNear(p: LatLon): String =
-        around(p, 600e3).flatMap { it.places }.filter { it.kind == Kind.SEA && it.score > 110 }
-            .minByOrNull { distance(it.pos, p) }?.name ?: "Открытое море"
+        around(p, vehicle.seaReach).flatMap { it.places }.filter { it.kind == Kind.SEA && it.score > 110 }
+            .minByOrNull { distance(it.pos, p) }?.name ?: vehicle.openSea
 
     suspend fun nearestTown(p: LatLon, minPopulation: Int = 0): Place? =
         around(p, 150e3).flatMap { it.places }.filter { it.kind == Kind.CITY && it.population >= minPopulation }

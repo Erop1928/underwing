@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.*
 
 private const val UNIT = 65536.0
-private const val COLS = World.COLS
+private val COLS = World.COLS
 
 /** Drawing paths of a tile, in 1/65536 of the world from its south-west corner. */
 private class TilePaths(t: GeoTile) {
@@ -38,14 +38,20 @@ private class TilePaths(t: GeoTile) {
     val rivers = Path()
     val borders = Path()
     val regions = Path()
+    val parks = Path()
+    val rails = Path()
+    val roads = Path()
+    val buildings = Path()
 
     init {
         land.fillType = Path.FillType.EVEN_ODD
         lakes.fillType = Path.FillType.EVEN_ODD
+        parks.fillType = Path.FillType.EVEN_ODD
+        buildings.fillType = Path.FillType.EVEN_ODD
         for (s in t.shapes) {
             fun x(i: Int) = ((mercX(s.xy[2 * i + 1]) - x0) * UNIT).toFloat()
             fun y(i: Int) = ((mercY(s.xy[2 * i]) - y0) * UNIT).toFloat()
-            val fill = when (s.type) { ShapeType.LAND -> land; ShapeType.LAKE -> lakes; else -> null }
+            val fill = when (s.type) { ShapeType.LAND -> land; ShapeType.LAKE -> lakes; ShapeType.PARK -> parks; ShapeType.BUILDING -> buildings; else -> null }
             if (fill != null) {
                 fill.moveTo(x(0), y(0))
                 for (i in 1 until s.size) fill.lineTo(x(i), y(i))
@@ -55,7 +61,9 @@ private class TilePaths(t: GeoTile) {
                 ShapeType.LAND, ShapeType.LAKE -> coast
                 ShapeType.RIVER -> rivers
                 ShapeType.BORDER -> borders
-                ShapeType.COUNTRY -> continue
+                ShapeType.RAIL -> rails
+                ShapeType.ROAD -> roads
+                ShapeType.COUNTRY, ShapeType.PARK, ShapeType.BUILDING -> continue
                 ShapeType.ADMIN1 -> regions
             }
             stroke.moveTo(x(0), y(0))
@@ -76,13 +84,13 @@ fun MapScreen(state: FlightState, onPlace: (Place) -> Unit) {
     val start = state.fix?.pos ?: state.route?.let { along(it.from.pos, it.to.pos, .5) } ?: LatLon(50.0, 60.0)
     var cx by remember { mutableDoubleStateOf(mercX(start.lon)) }
     var cy by remember { mutableDoubleStateOf(mercY(start.lat)) }
-    var zoom by remember { mutableDoubleStateOf(6.6) }
+    var zoom by remember { mutableDoubleStateOf(vehicle.mapStart) }
     var follow by remember { mutableStateOf(true) }
     var size by remember { mutableStateOf(IntSize(1, 1)) }
     var loaded by remember { mutableStateOf(Loaded(emptyList(), emptyList())) }
     var shadeTick by remember { mutableIntStateOf(0) }
     var clock by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    val pathCache = remember { LruCache<Int, TilePaths>(60) }
+    val pathCache = remember { LruCache<Int, TilePaths>(vehicle.tileCache) }
     val hits = remember { ArrayList<MapHit>() }
     val painter = remember { MapPainter(dp) }
     val world = 256.0 * dp * 2.0.pow(zoom)
@@ -121,7 +129,7 @@ fun MapScreen(state: FlightState, onPlace: (Place) -> Unit) {
     val sy0 = max(0, floor((cy - hh) * n).toInt())
     val sy1 = min(n - 1, floor((cy + hh) * n).toInt())
     val shades = remember(sx0, sx1, sy0, sy1) {
-        if ((sx1 - sx0 + 1) * (sy1 - sy0 + 1) > 60) emptyList() else (sy0..sy1).flatMap { b -> (sx0..sx1).map { a -> a to b } }
+        if (!vehicle.relief || (sx1 - sx0 + 1) * (sy1 - sy0 + 1) > 60) emptyList() else (sy0..sy1).flatMap { b -> (sx0..sx1).map { a -> a to b } }
     }
     LaunchedEffect(shades) {
         withContext(Dispatchers.Default) {
@@ -140,7 +148,7 @@ fun MapScreen(state: FlightState, onPlace: (Place) -> Unit) {
                 .pointerInput(Unit) {
                     detectTransformGestures { c, pan, z, _ ->
                         val w0 = 256.0 * dp * 2.0.pow(zoom)
-                        val nz = (zoom + ln(z.toDouble()) / ln(2.0)).coerceIn(2.0, 11.0)
+                        val nz = (zoom + ln(z.toDouble()) / ln(2.0)).coerceIn(vehicle.mapZoom)
                         val w1 = 256.0 * dp * 2.0.pow(nz)
                         // Pinching keeps following the aircraft, dragging lets it go.
                         if (z == 1f && pan.getDistance() > 0) follow = false
@@ -169,13 +177,13 @@ fun MapScreen(state: FlightState, onPlace: (Place) -> Unit) {
                     cx = ((mercX(r.from.pos.lon) + (xs.min() + xs.max()) / 2) % 1 + 1) % 1
                     cy = (ys.min() + ys.max()) / 2
                     val need = max((xs.max() - xs.min()) / size.width, (ys.max() - ys.min()) / size.height) * 1.3
-                    zoom = (ln(1 / (need * 256 * dp)) / ln(2.0)).coerceIn(2.0, 9.0)
+                    zoom = (ln(1 / (need * 256 * dp)) / ln(2.0)).coerceIn(vehicle.mapZoom.start, vehicle.routeZoom)
                 }
             }
-            if (!follow && state.fix != null) Chip("К самолёту") { follow = true; if (zoom < 5) zoom = 6.6 }
+            if (!follow && state.fix != null) Chip(vehicle.toVehicle) { follow = true; if (zoom < vehicle.mapStart - 1.6) zoom = vehicle.mapStart }
         }
         if (state.fix == null) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp)) {
-            Text("Жду сигнал GPS. Поднесите телефон к иллюминатору.")
+            Text(vehicle.waitGpsShort)
         }
     }
 }
@@ -220,8 +228,16 @@ private class MapPainter(private val dp: Float) {
             dst.set(left, top, left + ts, top + ts)
             c.drawBitmap(b, null, dst, bmp)
         }
+        fill.color = 0xFF2F5A41.toInt()
+        each(fill, 0f) { it.parks }
         fill.color = 0xFF17405E.toInt()
         each(fill, 0f) { it.lakes }
+        line.color = 0xFF4A5A60.toInt()
+        each(line, 1.6f) { it.roads }
+        line.color = 0xFF7D8D98.toInt()
+        each(line, 1f) { it.rails }
+        fill.color = 0xFF5C6B74.toInt()
+        each(fill, 0f) { it.buildings }
         line.color = 0xFF3F88B8.toInt()
         each(line, if (zoom > 6) 1.4f else .7f) { it.rivers }
         if (zoom > 5) { line.color = 0x40FFFFFF; each(line, .7f) { it.regions } }
@@ -265,10 +281,10 @@ private class MapPainter(private val dp: Float) {
             c.rotate((state.fix.track ?: 0.0).toFloat())
             c.scale(dp * 1.9f, dp * 1.9f)
             fill.color = 0xFF0B1220.toInt()
-            c.drawPath(PLANE, fill)
+            c.drawPath(vehicle.marker ?: PLANE, fill)
             c.scale(.8f, .8f)
             fill.color = 0xFFFFC45C.toInt()
-            c.drawPath(PLANE, fill)
+            c.drawPath(vehicle.marker ?: PLANE, fill)
             c.restore()
         }
     }
