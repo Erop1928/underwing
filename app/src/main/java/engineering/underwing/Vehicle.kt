@@ -88,6 +88,12 @@ open class Vehicle {
     internal open suspend fun scene(app: App, f: Fix, contours: Boolean): ArScene = buildScene(app, f, contours)
     internal open suspend fun lookAt(app: App, f: Fix, view: FloatArray): Target? = groundAt(app, f, view)
 
+    /** Widgets offered over the camera picture; a flight has no next stop. */
+    open val widgets: List<Widget> = Widget.entries - Widget.NEXT
+
+    /** Text of a widget over the camera picture, null to leave it out. */
+    open fun reading(w: Widget, s: FlightState, a: Attitude, now: Long): String? = engineering.underwing.reading(w, s, a, now)
+
     // Map.
     open val mapZoom = 2.0..11.0
     open val mapStart = 6.6

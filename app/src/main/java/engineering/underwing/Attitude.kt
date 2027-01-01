@@ -29,6 +29,7 @@ class Attitude(context: Context) : SensorEventListener {
     private var gyroAt = 0L
     private var weightAt = 0L
     private var retryAt = 0L
+    private var turnedAt = 0L
     private var lastTrack: Double? = null
 
     val available get() = sensor != null || weight != null
@@ -41,7 +42,7 @@ class Attitude(context: Context) : SensorEventListener {
 
     fun start() {
         if (users++ > 0) return
-        gyroAt = SystemClock.elapsedRealtime(); weightAt = 0
+        gyroAt = SystemClock.elapsedRealtime(); weightAt = 0; turnedAt = 0
         for (x in listOf(sensor, weight)) if (x != null) sm.registerListener(this, x, SensorManager.SENSOR_DELAY_GAME)
     }
     fun stop() { if (--users <= 0) { users = 0; sm.unregisterListener(this) } }
@@ -53,7 +54,12 @@ class Attitude(context: Context) : SensorEventListener {
         gyroAt = now
         val w = if (v.size > 3) v[3] else sqrt(max(0f, 1 - v[0] * v[0] - v[1] * v[1] - v[2] * v[2]))
         val q = floatArrayOf(v[0], v[1], v[2], w)
-        if (silent) { silent = false; swap(q) } else quaternion = q
+        if (silent) { silent = false; swap(q) } else {
+            val reset = if (turnedAt > 0) referenceShift(quaternion, q, (e.timestamp - turnedAt) / 1e6) else null
+            if (reset != null) yawOffset = yawOffset?.let { wrap180(it + reset) }
+            quaternion = q
+        }
+        turnedAt = e.timestamp
     }
 
     private fun weigh(v: FloatArray, now: Long) {
@@ -117,6 +123,23 @@ class Attitude(context: Context) : SensorEventListener {
         }
         return true
     }
+}
+
+/**
+ * The sensor may start its heading anew in the middle of a flight. That looks like a turn about the vertical alone,
+ * too fast for a hand or after missed readings. Returns the degrees to add to the heading offset, null for a real movement.
+ */
+fun referenceShift(old: FloatArray, new: FloatArray, gapMs: Double): Double? {
+    if (gapMs <= 0 || gapMs > 2000) return null // after a long sleep the phone may really have been turned
+    // The turn between the readings in the world frame: new * inverse(old).
+    val x = -new[3] * old[0] + new[0] * old[3] - new[1] * old[2] + new[2] * old[1]
+    val y = -new[3] * old[1] + new[1] * old[3] - new[2] * old[0] + new[0] * old[2]
+    val z = -new[3] * old[2] + new[2] * old[3] - new[0] * old[1] + new[1] * old[0]
+    val w = new[3] * old[3] + new[0] * old[0] + new[1] * old[1] + new[2] * old[2]
+    val twist = wrap180(2 * deg(atan2(z.toDouble(), w.toDouble())))
+    val tilt = 2 * deg(asin(min(1.0, hypot(x.toDouble(), y.toDouble()))))
+    if (abs(twist) < 15 || tilt > 4) return null
+    return if (gapMs > 200 || abs(twist) / gapMs * 1000 > 500) twist else null
 }
 
 /**

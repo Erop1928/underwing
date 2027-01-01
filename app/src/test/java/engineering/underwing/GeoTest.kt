@@ -70,4 +70,21 @@ class GeoTest {
         }
         assertEquals(null, leveled(0f, .1f, 0f))
     }
+
+    /** Two readings around a reset seen in the emulator; the camera did not move, its azimuth jumped by 89 degrees. */
+    @Test fun sensorResetIsNotATurn() {
+        val a = floatArrayOf(.4847f, -.4731f, -.5138f, .5266f)
+        val b = floatArrayOf(.6774f, -.0045f, -.0047f, .7356f)
+        fun raw(q: FloatArray) = deg(kotlin.math.atan2(-2.0 * (q[0] * q[2] + q[1] * q[3]), -2.0 * (q[1] * q[2] - q[0] * q[3])))
+        val shift = referenceShift(a, b, 300.0)!!
+        assertEquals(0.0, wrap180(raw(b) + shift - raw(a)), .5)
+        assertTrue(kotlin.math.abs(shift) > 80)
+        assertEquals(null, referenceShift(a, b, 5000.0)) // after a long sleep
+        // A quick but possible turn of the hand, 6 degrees in 20 ms, and a tilt.
+        fun turn(deg: Double, axis: Int) = FloatArray(4).also { it[axis] = kotlin.math.sin(rad(deg / 2)).toFloat(); it[3] = kotlin.math.cos(rad(deg / 2)).toFloat() }
+        val still = floatArrayOf(0f, 0f, 0f, 1f)
+        assertEquals(null, referenceShift(still, turn(6.0, 2), 20.0))
+        assertEquals(null, referenceShift(still, turn(40.0, 2), 150.0))
+        assertEquals(null, referenceShift(still, turn(60.0, 0), 20.0))
+    }
 }

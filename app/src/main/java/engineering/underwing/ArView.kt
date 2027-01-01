@@ -193,6 +193,7 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
     var tick by remember { mutableLongStateOf(0L) }
     var focalPx by remember { mutableFloatStateOf(1000f) }
     val hits = remember { ArrayList<Hit>() }
+    val taken = remember { HashMap<Widget, RectF>() } // places of the widgets, in the picture's pixels
     val painter = remember { ArPainter(context.resources.displayMetrics.density) }
 
     DisposableEffect(Unit) { attitude.start(); onDispose { attitude.stop() } }
@@ -234,21 +235,23 @@ fun ArScreen(state: FlightState, onPlace: (Place) -> Unit) {
             val s = scene
             val f = state.fix
             if (s != null && f != null && calibrated) drawIntoCanvas {
-                focus = painter.draw(it.nativeCanvas, size.width, size.height, focalPx, s, f, attitude, hits)
+                focus = painter.draw(it.nativeCanvas, size.width, size.height, focalPx, s, f, attitude, hits, taken.values)
             }
         }
 
         if (!calibrated) {
             Calibration(state.fix) { side -> state.fix?.track?.let { attitude.calibrate(it + side); calibrated = true } }
         } else {
-            Row(Modifier.align(Alignment.TopEnd).padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The widget settings button sits at the left; on a narrow screen the chips wrap instead of covering it.
+            FlowRow(Modifier.align(Alignment.TopEnd).padding(start = 64.dp, top = 12.dp, end = 12.dp), Arrangement.spacedBy(8.dp, Alignment.End), Arrangement.spacedBy(8.dp)) {
                 Chip(if (contours) "Скрыть контуры" else "Показать контуры") { contours = !contours }
                 Chip("Настроить заново") { attitude.yawOffset = null; calibrated = false }
             }
             val t = target
             val p = focus
-            val taken = vehicle.CameraExtras(this, state)
-            if (!taken && (t != null || p != null)) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
+            val covered = vehicle.CameraExtras(this, state)
+            Widgets(state, taken)
+            if (!covered && (t != null || p != null)) Panel(Modifier.align(Alignment.BottomCenter).padding(12.dp).fillMaxWidth(), p?.let { { onPlace(it.place) } }) {
                 Text(p?.place?.name ?: t!!.where, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 val km = p?.km ?: t!!.km
                 Text(listOfNotNull(p?.place?.kind?.title, vehicle.distance(km * 1000)).joinToString(" · "), color = Dim, fontSize = 14.sp)
@@ -326,7 +329,7 @@ private class ArPainter(private val dp: Float) {
     }
 
     /** Returns the object nearest to the centre of the frame. */
-    fun draw(c: android.graphics.Canvas, w: Float, h: Float, f: Float, s: ArScene, fix: Fix, a: Attitude, hits: MutableList<Hit>): ArItem? {
+    fun draw(c: android.graphics.Canvas, w: Float, h: Float, f: Float, s: ArScene, fix: Fix, a: Attitude, hits: MutableList<Hit>, taken: Collection<RectF>): ArItem? {
         if (!a.viewMatrix(m)) return null
         val now = fix.posAt(SystemClock.elapsedRealtime())
         s.origin.to(now.lat, now.lon, fix.msl, me)
@@ -345,12 +348,13 @@ private class ArPainter(private val dp: Float) {
         polyline(c, s.horizon, w, h, f)
 
         placed.clear()
+        placed += taken
         names.clear()
         dots.clear()
         var best: ArItem? = null
         var bestD = 70 * dp
         for (it in s.items) {
-            if (placed.size >= 14) break
+            if (dots.size >= 14) break
             view(it.e, it.n, it.u)
             if (out[2] < vehicle.nearPlace) continue
             val x = w / 2 + f * out[0] / out[2]
